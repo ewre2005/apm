@@ -1645,6 +1645,7 @@ footer p{margin:0 0 4px;color:var(--amber-dark);font-weight:700}
                   <div>🏢 <strong>Client:</strong> CSPGCL</div>
                 </div>
               </div>
+          
             </div>
           </div>
         </section>
@@ -1908,6 +1909,24 @@ function scrollToTop() {
   cv.onpointermove = e => { if (dragX !== null) { lon0 -= (e.clientX - dragX) * 0.4; dragX = e.clientX; } };
   cv.onpointerup = cv.onpointercancel = () => { dragX = null; };
   requestAnimationFrame(frame);
+})();
+</script>
+<script>
+// Groups project cards by category and numbers them automatically
+(function numberProjects() {
+  const grid = document.getElementById('projectGrid');
+  const order = ['hydro', 'eng', 'geo', 'gis', 'uav', 'env'];
+  const rank = card => {
+    const i = order.indexOf(card.dataset.cat);
+    return i === -1 ? order.length : i;
+  };
+  [...grid.querySelectorAll('.project-card')]
+    .sort((a, b) => rank(a) - rank(b))   // same category keeps its HTML order
+    .forEach((card, i) => {
+      grid.appendChild(card);
+      const id = card.querySelector('.project-id');
+      if (id) id.textContent = 'Project #' + (i + 1);
+    });
 })();
 </script>
 </body>
