@@ -625,6 +625,18 @@ footer p{margin:0 0 4px;color:var(--amber-dark);font-weight:700}
 .site-sidebar .visitor-counter{margin-top:8px}
 .site-sidebar .print-btn{margin-top:0;flex-shrink:0}
 </style>
+<style>
+/* Citation summary in the Publications section */
+.cite-box{display:flex;flex-wrap:wrap;gap:28px;align-items:flex-end;justify-content:space-between;border:1px solid var(--border);border-radius:10px;padding:16px;margin-bottom:16px;break-inside:avoid}
+.cite-box h3{margin:0 0 6px;font-size:15px}
+.cite-box table{border-collapse:collapse;font-size:13px;min-width:260px}
+.cite-box th,.cite-box td{padding:4px 10px 4px 0;text-align:right;border-bottom:1px solid var(--border)}
+.cite-box td:first-child{text-align:left}
+.cite-box p{margin:8px 0 0;font-size:11px;color:var(--muted)}
+.cite-chart{display:flex;gap:14px;align-items:flex-end}
+.cite-col{display:flex;flex-direction:column;align-items:center;font-size:11px;color:var(--muted)}
+.cite-col i{width:18px;background:#777;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+</style>
 </head>
 <body>
 
@@ -873,6 +885,20 @@ footer p{margin:0 0 4px;color:var(--amber-dark);font-weight:700}
             </div>
           </div>
           <div class="card-body" id="pubBody" style="display:none;">
+            <!-- Google Scholar figures: copied by hand, update when they change -->
+            <div class="cite-box">
+              <div>
+                <h3>Cited by</h3>
+                <table>
+                  <tr><th></th><th>All</th><th>Since 2021</th></tr>
+                  <tr><td>Citations</td><td>50</td><td>50</td></tr>
+                  <tr><td>h-index</td><td>5</td><td>5</td></tr>
+                  <tr><td>i10-index</td><td>2</td><td>2</td></tr>
+                </table>
+                <p>As of December 2026 · <a href="https://scholar.google.com/citations?user=ewo96doAAAAJ" target="_blank" rel="noopener">View on Google Scholar</a></p>
+              </div>
+              <div class="cite-chart"><div class="cite-col" title="2022: 3 citations"><span>3</span><i style="height:15px"></i><small>2022</small></div><div class="cite-col" title="2023: 0 citations"><span>0</span><i style="height:0px"></i><small>2023</small></div><div class="cite-col" title="2024: 12 citations"><span>12</span><i style="height:60px"></i><small>2024</small></div><div class="cite-col" title="2025: 19 citations"><span>19</span><i style="height:95px"></i><small>2025</small></div><div class="cite-col" title="2026: 15 citations"><span>15</span><i style="height:75px"></i><small>2026</small></div></div>
+            </div>
             <div class="pub-list">
               <div class="pub-item">
                 <div class="pub-year">2026</div>
@@ -1006,6 +1032,7 @@ footer p{margin:0 0 4px;color:var(--amber-dark);font-weight:700}
             </div>
           </div>
           <div class="card-body" id="portfolioBody" style="display:none;">
+            <div class="cite-box" id="projectSummary"></div>
             <div class="portfolio-controls">
               <div class="search-box">
                 <input type="text" id="projSearch" placeholder="🔍 Search projects by keyword, client, or location (e.g. SECL, Korba, DGPS, Ash Dyke, GPR)..." onkeyup="filterProjects()">
@@ -1944,6 +1971,29 @@ function scrollToTop() {
       const id = card.querySelector('.project-id');
       if (id) id.textContent = 'Project #' + (i + 1);
     });
+})();
+</script>
+<script>
+// Project summary by category, counted from the project cards
+(function projectSummary() {
+  const box = document.getElementById('projectSummary');
+  const cats = [
+    ['hydro', 'Hydrogeology', '#0369a1'], ['eng', 'Engineering Geology', '#d97706'],
+    ['geo', 'Geophysics', '#7e22ce'], ['gis', 'Geospatial Tech', '#15803d'],
+    ['uav', 'Geomatics / UAV / DGPS', '#be123c'], ['env', 'Environmental', '#0f766e']
+  ];
+  const count = c => document.querySelectorAll('#projectGrid .project-card[data-cat="' + c + '"]').length;
+  const data = cats.map(([c, name, colour]) => ({ name, colour, n: count(c) }));
+  const total = document.querySelectorAll('#projectGrid .project-card').length;
+
+  const max = Math.max(1, ...data.map(d => d.n));
+
+  box.innerHTML =
+    '<div style="width:100%"><h3>Projects by category (total ' + total + ')</h3>' +
+    '<div class="cite-chart" style="justify-content:space-around">' + data.map(d =>
+      '<div class="cite-col" style="flex:1;text-align:center" title="' + d.name + ': ' + d.n + '"><span>' + d.n + '</span>' +
+      '<i style="height:' + Math.max(2, Math.round(d.n / max * 160)) + 'px;width:32px;background:' + d.colour + '"></i>' +
+      '<small>' + d.name + '</small></div>').join('') + '</div></div>';
 })();
 </script>
 </body>
