@@ -188,6 +188,18 @@ ul.sci-list li::before{content:"";position:absolute;left:4px;top:8px;width:8px;h
 .chip-btn{background:#fff;border:1px solid var(--border);padding:6px 14px;border-radius:20px;font-size:12px;font-weight:600;color:var(--muted);cursor:pointer;transition:all 0.2s}
 .chip-btn:hover{background:#f5f5ed}
 .chip-btn.active{background:var(--navy);color:var(--amber-dark);border-color:var(--blue);font-weight:800}
+.chip-btn[data-cat="hydro"]{color:#0369a1;border-color:#bae6fd}
+.chip-btn[data-cat="eng"]{color:#d97706;border-color:#fde68a}
+.chip-btn[data-cat="geo"]{color:#7e22ce;border-color:#e9d5ff}
+.chip-btn[data-cat="gis"]{color:#15803d;border-color:#bbf7d0}
+.chip-btn[data-cat="uav"]{color:#be123c;border-color:#fecdd3}
+.chip-btn[data-cat="env"]{color:#0f766e;border-color:#99f6e4}
+.chip-btn.active[data-cat="hydro"]{background:#0369a1;color:#fff;border-color:#0369a1}
+.chip-btn.active[data-cat="eng"]{background:#d97706;color:#fff;border-color:#d97706}
+.chip-btn.active[data-cat="geo"]{background:#7e22ce;color:#fff;border-color:#7e22ce}
+.chip-btn.active[data-cat="gis"]{background:#15803d;color:#fff;border-color:#15803d}
+.chip-btn.active[data-cat="uav"]{background:#be123c;color:#fff;border-color:#be123c}
+.chip-btn.active[data-cat="env"]{background:#0f766e;color:#fff;border-color:#0f766e}
 
 .project-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:16px}
 .project-card{background:#fff;border:1px solid var(--border);border-radius:10px;padding:16px;display:flex;flex-direction:column;justify-content:space-between;transition:transform 0.2s,box-shadow 0.2s}
@@ -257,17 +269,12 @@ footer p{margin:0 0 4px;color:var(--amber-dark);font-weight:700}
 .visitor-globe-panel h3{margin:0 0 10px;font-size:12px;letter-spacing:2px;color:#334155}
 .visitor-globe-frame{width:300px;max-width:100%;height:300px;margin:0 auto;display:flex;align-items:center;justify-content:center;overflow:hidden;border-radius:50%;position:relative}
 .visitor-globe-frame iframe,.visitor-globe-frame canvas{max-width:100%}
-/* Mask the provider's bottom "1 live" status/branding strip.
-   The RevolverMaps widget is cross-origin, so its internal label cannot
-   be styled directly; this small overlay hides only the bottom strip. */
 .visitor-globe-frame::after{
   content:"";position:absolute;z-index:5;left:0;right:0;bottom:0;height:23px;
   background:linear-gradient(145deg,#e2e8f0,#e2e8f0);
   pointer-events:none;
 }
 .visitor-globe-note{display:block;margin-top:8px;font-size:10px;color:#64748b}
-
-
 
 /* Back to Top Button */
 #backToTopBtn{
@@ -319,7 +326,6 @@ footer p{margin:0 0 4px;color:var(--amber-dark);font-weight:700}
     }
   }
   
-  /* Hide sidebar navigation and UI controls on print */
   .site-sidebar, .portfolio-controls, #backToTopBtn, footer {
     display: none !important;
   }
@@ -344,7 +350,6 @@ footer p{margin:0 0 4px;color:var(--amber-dark);font-weight:700}
     padding: 0 !important;
   }
 
-  /* Hero Print Layout with Profile Photo */
   .hero {
     padding: 0 0 16px 0 !important;
     border-bottom: 2px solid var(--blue-accent) !important;
@@ -358,7 +363,6 @@ footer p{margin:0 0 4px;color:var(--amber-dark);font-weight:700}
     gap: 16px !important;
   }
   
-  /* Enable Profile Photo in Print Header */
   .print-photo-wrap {
     display: block !important;
     flex-shrink: 0 !important;
@@ -379,6 +383,9 @@ footer p{margin:0 0 4px;color:var(--amber-dark);font-weight:700}
     color: var(--amber-dark) !important;
     font-size: 9.5pt !important;
     margin-bottom: 6px !important;
+    white-space: nowrap !important;
+    font-size: 7.2pt !important;
+    letter-spacing: 0.02em !important;
   }
   h1 {
     font-size: 20pt !important;
@@ -403,14 +410,13 @@ footer p{margin:0 0 4px;color:var(--amber-dark);font-weight:700}
     padding: 4px 8px !important;
   }
 
-  /* Hero Stats Card in Print */
   .hero-stats-card {
     background: #ffffff !important;
     border: 1px solid #cbd5e1 !important;
     border-radius: 12px !important;
     padding: 12px !important;
     box-shadow: none !important;
-    width: 250px !important;
+    width: 230px !important;
     flex-shrink: 0 !important;
   }
   .stat-box {
@@ -428,7 +434,6 @@ footer p{margin:0 0 4px;color:var(--amber-dark);font-weight:700}
     color: var(--muted) !important;
   }
 
-  /* Print-Only Intro Paragraph Styling (Justified) */
   .print-intro-summary {
     display: block !important;
     background: #f8fafc !important;
@@ -442,7 +447,6 @@ footer p{margin:0 0 4px;color:var(--amber-dark);font-weight:700}
     text-align: justify !important;
   }
 
-  /* Preserve Card Manner on Print */
   .section-grid-2 {
     display: grid !important;
     grid-template-columns: 1fr 1fr !important;
@@ -478,7 +482,6 @@ footer p{margin:0 0 4px;color:var(--amber-dark);font-weight:700}
     display: none !important;
   }
 
-  /* Lists & Tables inside cards */
   ul.sci-list li {
     font-size: 9.5pt !important;
     padding-bottom: 8px !important;
@@ -495,7 +498,6 @@ footer p{margin:0 0 4px;color:var(--amber-dark);font-weight:700}
     background: #f5f5ed !important;
   }
 
-  /* Timeline items */
   .timeline-item {
     grid-template-columns: 85px 1fr !important;
     padding: 8px 0 !important;
@@ -512,7 +514,6 @@ footer p{margin:0 0 4px;color:var(--amber-dark);font-weight:700}
     text-align: justify !important;
   }
 
-  /* Publications Cards */
   .pub-item {
     background: #ffffff !important;
     border: 1px solid #cbd5e1 !important;
@@ -539,7 +540,6 @@ footer p{margin:0 0 4px;color:var(--amber-dark);font-weight:700}
     font-size: 8.5pt !important;
   }
 
-  /* Project Grid Cards */
   .project-grid {
     display: grid !important;
     grid-template-columns: repeat(2, 1fr) !important;
@@ -567,7 +567,6 @@ footer p{margin:0 0 4px;color:var(--amber-dark);font-weight:700}
     text-align: justify !important;
   }
 
-  /* Print-Only Signature Block */
   .print-signature-page {
     display: block !important;
     break-inside: avoid;
@@ -611,21 +610,14 @@ footer p{margin:0 0 4px;color:var(--amber-dark);font-weight:700}
   .pub-year{display:inline-block;width:auto;text-align:left;padding:3px 8px}
   .timeline-item{grid-template-columns:1fr;gap:2px}
 }
-@media print {
-  /* Keep the heading label on one line in the PDF */
-  .hero .eyebrow { white-space: nowrap !important; font-size: 7.2pt !important; letter-spacing: 0.02em !important; padding: 3px 8px !important; }
-  .hero .hero-stats-card { width: 230px !important; }
-}
-</style>
-<style>
+
 /* Globe in the sidebar, sitting just above the print button */
 .site-sidebar .visitor-globe-panel{margin:auto 0 12px;width:100%;padding:10px 8px;flex-shrink:0}
 .site-sidebar .visitor-globe-panel h3{margin:0 0 4px}
 .site-sidebar #blueGlobe{max-width:170px !important}
 .site-sidebar .visitor-counter{margin-top:8px}
 .site-sidebar .print-btn{margin-top:0;flex-shrink:0}
-</style>
-<style>
+
 /* Citation summary in the Publications section */
 .cite-box{display:flex;flex-wrap:wrap;gap:28px;align-items:flex-end;justify-content:space-between;border:1px solid var(--border);border-radius:10px;padding:16px;margin-bottom:16px;break-inside:avoid}
 .cite-box h3{margin:0 0 6px;font-size:15px}
@@ -659,13 +651,13 @@ footer p{margin:0 0 4px;color:var(--amber-dark);font-weight:700}
       </nav>
     </div>
     <section class="visitor-globe-panel" aria-label="Global website visitor map">
-          <h3>GLOBAL VISITOR MAP</h3>
-          <canvas id="blueGlobe" width="640" height="640" role="img" aria-label="Rotating globe marking Bhilai and your approximate location" style="width:100%;max-width:320px;aspect-ratio:1;touch-action:pan-y;cursor:grab"></canvas>
-          <small class="visitor-globe-note" id="globeNote">Drag to rotate</small>
-          <div class="visitor-counter" aria-live="polite">
-          <span aria-hidden="true">👁</span> Total Site Visits: <strong id="visitCount">Loading…</strong>
-        </div>
-        </section>
+      <h3>GLOBAL VISITOR MAP</h3>
+      <canvas id="blueGlobe" width="640" height="640" role="img" aria-label="Rotating globe marking Bhilai and your approximate location" style="width:100%;max-width:320px;aspect-ratio:1;touch-action:pan-y;cursor:grab"></canvas>
+      <small class="visitor-globe-note" id="globeNote">Drag to rotate</small>
+      <div class="visitor-counter" aria-live="polite">
+        <span aria-hidden="true">👁</span> Total Site Visits: <strong id="visitCount">Loading…</strong>
+      </div>
+    </section>
     <button class="print-btn" onclick="prepareAndPrint()">🖨️ View / Print CV </button>
   </aside>
 
@@ -674,7 +666,6 @@ footer p{margin:0 0 4px;color:var(--amber-dark);font-weight:700}
 
     <section class="hero">
       <div class="hero-inner">
-        <!-- Print-only profile photo displayed next to name on PDF export -->
         <div class="print-photo-wrap" style="display:none;">
           <img class="print-photo" src="https://raw.githubusercontent.com/ewre2005/apm/refs/heads/main/Amit%20.png" alt="Amit Prakash Multaniya Profile Photo">
         </div>
@@ -694,11 +685,10 @@ footer p{margin:0 0 4px;color:var(--amber-dark);font-weight:700}
             <div class="contact-chip"><i class="fa-brands fa-google-scholar" style="color:#4285f4;font-size:15px" aria-hidden="true"></i> <a href="https://scholar.google.com/citations?user=ewo96doAAAAJ" target="_blank" rel="noopener">Google Scholar</a></div>
           </div>
         </div>
-        <!-- Larger Hero Stats Card -->
         <div class="hero-stats-card">
           <div class="hero-stat-grid">
             <div class="stat-box">
-              <div class="stat-num">110</div>
+              <div class="stat-num">111</div>
               <div class="stat-label">Consultancy</div>
             </div>
             <div class="stat-box">
@@ -720,12 +710,10 @@ footer p{margin:0 0 4px;color:var(--amber-dark);font-weight:700}
 
     <main>
 
-      <!-- PRINT-ONLY INTRODUCTORY SUMMARY PARAGRAPH -->
       <div class="print-intro-summary">
         I am a Geoscience and Geomatics professional with over 15 years of experience in scientific research, technical consultancy, and project management. My expertise spans hydrogeology, engineering geology, geophysics, Remote Sensing, GIS, and UAV-based 3D mapping. I am passionate about integrating scientific knowledge, advanced technologies, and multidisciplinary collaboration to develop innovative, data-driven solutions for sustainable development. I look forward to contributing my experience and expertise to your esteemed team through research, innovation, and impactful technical collaboration.
       </div>
 
-      <!-- SECTION 1: Research Interests & Technical Tools -->
       <div class="section-grid-2" id="expertise">
         <section class="card">
           <div class="card-header">
@@ -749,7 +737,6 @@ footer p{margin:0 0 4px;color:var(--amber-dark);font-weight:700}
           <div class="card-body" style="padding:0">
             <table class="tech-table">
               <tbody>
-
                 <tr>
                   <th>GIS &amp; RS Software</th>
                   <td>ENVI, ERDAS IMAGINE, QGIS, ArcMap, ArcView, LPS, Collateral 3D, MapInfo, Surfer, ILWIS</td>
@@ -762,7 +749,7 @@ footer p{margin:0 0 4px;color:var(--amber-dark);font-weight:700}
                   <th>Field Systems</th>
                   <td>Hybrid UAV-VTOL Drones, DGPS/GNSS, Ground Penetrating Radar (GPR), Seismographs, Electrical Resistivity Tomography (ERT), GM Counters</td>
                 </tr>
-                                <tr>
+                <tr>
                   <th>Computational Skills</th>
                   <td>HTML, CSS, Database Management, C++</td>
                 </tr>
@@ -772,10 +759,8 @@ footer p{margin:0 0 4px;color:var(--amber-dark);font-weight:700}
         </section>
       </div>
 
-      <!-- SECTION 2: Academic Career & Professional Career -->
       <div id="personal">
         <div class="section-grid-2" style="margin-bottom:24px;">
-          <!-- Academic Career -->
           <section class="card">
             <div class="card-header">
               <h2><span>🎓</span> Academic Career</h2>
@@ -814,7 +799,6 @@ footer p{margin:0 0 4px;color:var(--amber-dark);font-weight:700}
             </div>
           </section>
 
-          <!-- Professional Career -->
           <section class="card">
             <div class="card-header">
               <h2><span>💼</span> Professional Career</h2>
@@ -854,7 +838,6 @@ footer p{margin:0 0 4px;color:var(--amber-dark);font-weight:700}
           </section>
         </div>
 
-        <!-- SECTION 3: Role in Policy Formulation & Reform (COLLAPSIBLE - DEFAULT CLOSED) -->
         <section class="card card-section" id="roles">
           <div class="card-header card-header-collapsible" onclick="toggleSection('rolesBody', 'rolesIcon')">
             <h2><span>🏛️</span> Role in Policy Formulation &amp; Reform</h2>
@@ -875,7 +858,6 @@ footer p{margin:0 0 4px;color:var(--amber-dark);font-weight:700}
           </div>
         </section>
 
-        <!-- SECTION 4: Publication Details (COLLAPSIBLE - DEFAULT CLOSED) -->
         <section class="card card-section" id="publications">
           <div class="card-header card-header-collapsible" onclick="toggleSection('pubBody', 'pubIcon')">
             <h2><span>📚</span> Publication Details</h2>
@@ -885,7 +867,6 @@ footer p{margin:0 0 4px;color:var(--amber-dark);font-weight:700}
             </div>
           </div>
           <div class="card-body" id="pubBody" style="display:none;">
-            <!-- Google Scholar figures: copied by hand, update when they change -->
             <div class="cite-box">
               <div>
                 <h3>Cited by</h3>
@@ -895,7 +876,7 @@ footer p{margin:0 0 4px;color:var(--amber-dark);font-weight:700}
                   <tr><td>h-index</td><td>5</td><td>5</td></tr>
                   <tr><td>i10-index</td><td>2</td><td>2</td></tr>
                 </table>
-                <p>As of December 2026 · <a href="https://scholar.google.com/citations?user=ewo96doAAAAJ" target="_blank" rel="noopener">View on Google Scholar</a></p>
+                <p>As of <span id="scholarAsOf">December 2026</span> · auto update · <a href="https://scholar.google.com/citations?user=ewo96doAAAAJ" target="_blank" rel="noopener">View on Google Scholar</a></p>
               </div>
               <div class="cite-chart"><div class="cite-col" title="2022: 3 citations"><span>3</span><i style="height:15px"></i><small>2022</small></div><div class="cite-col" title="2023: 0 citations"><span>0</span><i style="height:0px"></i><small>2023</small></div><div class="cite-col" title="2024: 12 citations"><span>12</span><i style="height:60px"></i><small>2024</small></div><div class="cite-col" title="2025: 19 citations"><span>19</span><i style="height:95px"></i><small>2025</small></div><div class="cite-col" title="2026: 15 citations"><span>15</span><i style="height:75px"></i><small>2026</small></div></div>
             </div>
@@ -1022,12 +1003,11 @@ footer p{margin:0 0 4px;color:var(--amber-dark);font-weight:700}
           </div>
         </section>
 
-        <!-- SECTION 5: Technical Expertise & Project Portfolio (COLLAPSIBLE - DEFAULT CLOSED) -->
         <section class="card card-section" id="portfolio">
           <div class="card-header card-header-collapsible" onclick="toggleSection('portfolioBody', 'portfolioIcon')">
             <h2><span>📊</span> Project Portfolio</h2>
             <div style="display:flex;align-items:center;gap:12px;">
-              <span style="font-size:12px;background:rgba(0,0,0,0.05);padding:3px 10px;border-radius:12px;font-weight:700">110 | Technical Projects</span>
+              <span style="font-size:12px;background:rgba(0,0,0,0.05);padding:3px 10px;border-radius:12px;font-weight:700">111 | Technical Projects</span>
               <span class="toggle-icon collapsed" id="portfolioIcon">▼</span>
             </div>
           </div>
@@ -1038,569 +1018,67 @@ footer p{margin:0 0 4px;color:var(--amber-dark);font-weight:700}
                 <input type="text" id="projSearch" placeholder="🔍 Search projects by keyword, client, or location (e.g. SECL, Korba, DGPS, Ash Dyke, GPR)..." onkeyup="filterProjects()">
               </div>
               <div class="filter-chips">
-                <button class="chip-btn active" onclick="setFilter('all', this)">All Projects (110)</button>
-                <button class="chip-btn" onclick="setFilter('hydro', this)">Hydrogeology (8)</button>
-                <button class="chip-btn" onclick="setFilter('eng', this)">Engineering Geology (8)</button>
-                <button class="chip-btn" onclick="setFilter('geo', this)">Geophysics (16)</button>
-                <button class="chip-btn" onclick="setFilter('gis', this)">Geospatial Tech (7)</button>
-                <button class="chip-btn" onclick="setFilter('uav', this)">Geomatics / UAV / DGPS (70)</button>
-                <button class="chip-btn" onclick="setFilter('env', this)">Environmental (1)</button>
+                <button class="chip-btn active" data-cat="all" onclick="setFilter('all', this)">All Projects (111)</button>
+                <button class="chip-btn" data-cat="hydro" onclick="setFilter('hydro', this)">Hydrogeology (8)</button>
+                <button class="chip-btn" data-cat="eng" onclick="setFilter('eng', this)">Engineering Geology (9)</button>
+                <button class="chip-btn" data-cat="geo" onclick="setFilter('geo', this)">Geophysics (16)</button>
+                <button class="chip-btn" data-cat="gis" onclick="setFilter('gis', this)">Geospatial Tech (7)</button>
+                <button class="chip-btn" data-cat="uav" onclick="setFilter('uav', this)">Geomatics / UAV / DGPS (70)</button>
+                <button class="chip-btn" data-cat="env" onclick="setFilter('env', this)">Environmental (1)</button>
               </div>
             </div>
 
             <div class="project-grid" id="projectGrid">
-              <div class="project-card" data-cat="hydro">
-                <div>
-                  <span class="project-tag tag-hydro">Hydrogeology</span>
-                  <div class="project-id">Project #1</div>
-                  <div class="project-title">Integrated Hydrological Study on the Impact of Coal Mining on the Base Flow in the Downstream of Jhiria West Open Cast Project (1.5 MTY)</div>
-                </div>
-                <div class="project-meta">
-                  <div>📍 <strong>Location:</strong> Hasdeo Area, Chhattisgarh</div>
-                  <div>🏢 <strong>Client:</strong> South Eastern Coalfields Limited (SECL)</div>
-                </div>
-              </div>
-
-              <div class="project-card" data-cat="hydro">
-                <div>
-                  <span class="project-tag tag-hydro">Hydrogeology</span>
-                  <div class="project-id">Project #2</div>
-                  <div class="project-title">Ground Water Prospect Maps for Chhattisgarh State under Rajiv Gandhi National Drinking Water Mission (Phase-IV)</div>
-                </div>
-                <div class="project-meta">
-                  <div>📍 <strong>Location:</strong> Chhattisgarh</div>
-                  <div>🏢 <strong>Client:</strong> NRSC, ISRO, Hyderabad, Govt of India</div>
-                </div>
-              </div>
-
-              <div class="project-card" data-cat="hydro">
-                <div>
-                  <span class="project-tag tag-hydro">Hydrogeology</span>
-                  <div class="project-id">Project #3</div>
-                  <div class="project-title">Ground Water Quality Maps for Chhattisgarh State under Rajiv Gandhi National Drinking Water Mission (Phase-IV)</div>
-                </div>
-                <div class="project-meta">
-                  <div>📍 <strong>Location:</strong> Chhattisgarh</div>
-                  <div>🏢 <strong>Client:</strong> NRSC, ISRO, Hyderabad, Govt of India</div>
-                </div>
-              </div>
-
-              <div class="project-card" data-cat="hydro">
-                <div>
-                  <span class="project-tag tag-hydro">Hydrogeology</span>
-                  <div class="project-id">Project #4</div>
-                  <div class="project-title">Identification of Potential Zones for Ground Water Development in Severe Drought Affected Villages of Rajnandgaon District (1:10,000 Scale)</div>
-                </div>
-                <div class="project-meta">
-                  <div>📍 <strong>Location:</strong> Rajnandgaon District, Chhattisgarh</div>
-                  <div>🏢 <strong>Client:</strong> PHED, Govt of Chhattisgarh</div>
-                </div>
-              </div>
-
-              <div class="project-card" data-cat="hydro">
-                <div>
-                  <span class="project-tag tag-hydro">Hydrogeology</span>
-                  <div class="project-id">Project #5</div>
-                  <div class="project-title">Identification of Potential Zones for Ground Water Development in Severe Drought Affected Villages of Bemetara District (1:10,000 Scale)</div>
-                </div>
-                <div class="project-meta">
-                  <div>📍 <strong>Location:</strong> Bemetara District, Chhattisgarh</div>
-                  <div>🏢 <strong>Client:</strong> PHED, Govt of Chhattisgarh</div>
-                </div>
-              </div>
-
-              <div class="project-card" data-cat="hydro">
-                <div>
-                  <span class="project-tag tag-hydro">Hydrogeology</span>
-                  <div class="project-id">Project #6</div>
-                  <div class="project-title">Identification of Potential Zones for Ground Water Development in Severe Drought Affected Villages of Mungeli District (1:10,000 Scale)</div>
-                </div>
-                <div class="project-meta">
-                  <div>📍 <strong>Location:</strong> Mungeli District, Chhattisgarh</div>
-                  <div>🏢 <strong>Client:</strong> PHED, Govt of Chhattisgarh</div>
-                </div>
-              </div>
-
-              <div class="project-card" data-cat="hydro">
-                <div>
-                  <span class="project-tag tag-hydro">Hydrogeology</span>
-                  <div class="project-id">Project #7</div>
-                  <div class="project-title">Surface Drainage Plan including Surface Water Conservation Plan for Area of Influence Affected by Mining Operations of Manikpur Open Cast Coal Mine</div>
-                </div>
-                <div class="project-meta">
-                  <div>📍 <strong>Location:</strong> Korba Area, Chhattisgarh</div>
-                  <div>🏢 <strong>Client:</strong> SECL, Government of India</div>
-                </div>
-              </div>
-
-              <div class="project-card" data-cat="hydro">
-                <div>
-                  <span class="project-tag tag-hydro">Hydrogeology</span>
-                  <div class="project-id">Project #8</div>
-                  <div class="project-title">Hydrographic Survey and Data Processing for Sedimentation Analysis and Modelling of Existing Catchment Capacity of Panchet Reservoir</div>
-                </div>
-                <div class="project-meta">
-                  <div>📍 <strong>Location:</strong> Jharkhand</div>
-                  <div>🏢 <strong>Client:</strong> Panchet Reservoir Project</div>
-                </div>
-              </div>
-
-              <div class="project-card" data-cat="eng">
-                <div>
-                  <span class="project-tag tag-eng">Engineering Geology</span>
-                  <div class="project-id">Project #9</div>
-                  <div class="project-title">Inspection of Lotlota Ash Dyke for Strengthening/Buttressing at Hasdeo Thermal Power Station (HTPS)</div>
-                </div>
-                <div class="project-meta">
-                  <div>📍 <strong>Location:</strong> Korba West, Chhattisgarh</div>
-                  <div>🏢 <strong>Client:</strong> CSPGCL</div>
-                </div>
-              </div>
-
-              <div class="project-card" data-cat="eng">
-                <div>
-                  <span class="project-tag tag-eng">Engineering Geology</span>
-                  <div class="project-id">Project #10</div>
-                  <div class="project-title">Advanced Surveying and Slope Stability Analysis of Podimar Ash Dyke at Hasdeo Thermal Power Station</div>
-                </div>
-                <div class="project-meta">
-                  <div>📍 <strong>Location:</strong> Korba, Chhattisgarh</div>
-                  <div>🏢 <strong>Client:</strong> CSPGCL</div>
-                </div>
-              </div>
-
-              <div class="project-card" data-cat="eng">
-                <div>
-                  <span class="project-tag tag-eng">Engineering Geology</span>
-                  <div class="project-id">Project #11</div>
-                  <div class="project-title">Advanced Surveying and Slope Stability Analysis of Daganiyakhar Ash Dyke at Hasdeo Thermal Power Station</div>
-                </div>
-                <div class="project-meta">
-                  <div>📍 <strong>Location:</strong> Korba, Chhattisgarh</div>
-                  <div>🏢 <strong>Client:</strong> CSPGCL</div>
-                </div>
-              </div>
-
-              <div class="project-card" data-cat="eng">
-                <div>
-                  <span class="project-tag tag-eng">Engineering Geology</span>
-                  <div class="project-id">Project #12</div>
-                  <div class="project-title">Advanced Surveying and Slope Stability Analysis of Lotlota Ash Dyke at Hasdeo Thermal Power Station</div>
-                </div>
-                <div class="project-meta">
-                  <div>📍 <strong>Location:</strong> Korba, Chhattisgarh</div>
-                  <div>🏢 <strong>Client:</strong> CSPGCL</div>
-                </div>
-              </div>
-
-              <div class="project-card" data-cat="eng">
-                <div>
-                  <span class="project-tag tag-eng">Engineering Geology</span>
-                  <div class="project-id">Project #13</div>
-                  <div class="project-title">Annual Certification of Dindholbhata Ash Dyke in accordance with MoEF&amp;CC Notification dated 31.12.2021</div>
-                </div>
-                <div class="project-meta">
-                  <div>📍 <strong>Location:</strong> Chhattisgarh</div>
-                  <div>🏢 <strong>Client:</strong> CSPGCL</div>
-                </div>
-              </div>
-
-              <div class="project-card" data-cat="eng">
-                <div>
-                  <span class="project-tag tag-eng">Engineering Geology</span>
-                  <div class="project-id">Project #14</div>
-                  <div class="project-title">Annual Certification of Jhabu Ash Dyke in accordance with MoEF&amp;CC Notification dated 31.12.2021</div>
-                </div>
-                <div class="project-meta">
-                  <div>📍 <strong>Location:</strong> Chhattisgarh</div>
-                  <div>🏢 <strong>Client:</strong> CSPGCL</div>
-                </div>
-              </div>
-
-              <div class="project-card" data-cat="eng">
-                <div>
-                  <span class="project-tag tag-eng">Engineering Geology</span>
-                  <div class="project-id">Project #15</div>
-                  <div class="project-title">Annual Certification of Gorhi/Pandripani Ash Dyke in accordance with MoEF&amp;CC Notification dated 31.12.2021</div>
-                </div>
-                <div class="project-meta">
-                  <div>📍 <strong>Location:</strong> Chhattisgarh</div>
-                  <div>🏢 <strong>Client:</strong> CSPGCL</div>
-                </div>
-              </div>
-
-              <div class="project-card" data-cat="eng">
-                <div>
-                  <span class="project-tag tag-eng">Engineering Geology</span>
-                  <div class="project-id">Project #16</div>
-                  <div class="project-title">Annual Certification of Auraikala Ash Dyke in accordance with MoEF&amp;CC Notification dated 31.12.2021</div>
-                </div>
-                <div class="project-meta">
-                  <div>📍 <strong>Location:</strong> Chhattisgarh</div>
-                  <div>🏢 <strong>Client:</strong> CSPGCL</div>
-                </div>
-              </div>
-
-              <div class="project-card" data-cat="geo">
-                <div>
-                  <span class="project-tag tag-geo">Geophysics</span>
-                  <div class="project-id">Project #17</div>
-                  <div class="project-title">Cross Hole Seismic Test and Data Processing for 2 × 200 MW Thermal Power Plant</div>
-                </div>
-                <div class="project-meta">
-                  <div>📍 <strong>Location:</strong> Raichur, Karnataka</div>
-                </div>
-              </div>
-
-              <div class="project-card" data-cat="geo">
-                <div>
-                  <span class="project-tag tag-geo">Geophysics</span>
-                  <div class="project-id">Project #18</div>
-                  <div class="project-title">Cross Hole and Down Hole Seismic Test and Data Processing for 2 × 200 MW Thermal Power Plant</div>
-                </div>
-                <div class="project-meta">
-                  <div>📍 <strong>Location:</strong> Rajahmundry, Andhra Pradesh</div>
-                </div>
-              </div>
-
-              <div class="project-card" data-cat="geo">
-                <div>
-                  <span class="project-tag tag-geo">Geophysics</span>
-                  <div class="project-id">Project #19</div>
-                  <div class="project-title">Refraction Seismic Test and Data Processing for Thermal Power Plant</div>
-                </div>
-                <div class="project-meta">
-                  <div>📍 <strong>Location:</strong> Barauni, Bihar</div>
-                </div>
-              </div>
-
-              <div class="project-card" data-cat="geo">
-                <div>
-                  <span class="project-tag tag-geo">Geophysics</span>
-                  <div class="project-id">Project #20</div>
-                  <div class="project-title">Refraction Seismic Survey and Data Processing for Chenani–Nashri Road Tunnel</div>
-                </div>
-                <div class="project-meta">
-                  <div>📍 <strong>Location:</strong> Udhampur, Jammu &amp; Kashmir</div>
-                </div>
-              </div>
-
-              <div class="project-card" data-cat="geo">
-                <div>
-                  <span class="project-tag tag-geo">Geophysics</span>
-                  <div class="project-id">Project #21</div>
-                  <div class="project-title">Refraction Seismic and Electrical Resistivity Survey for Hydrological Project</div>
-                </div>
-                <div class="project-meta">
-                  <div>📍 <strong>Location:</strong> Tato, Arunachal Pradesh</div>
-                </div>
-              </div>
-
-              <div class="project-card" data-cat="geo">
-                <div>
-                  <span class="project-tag tag-geo">Geophysics</span>
-                  <div class="project-id">Project #22</div>
-                  <div class="project-title">Seismological Study (Joint Project of IIT Roorkee and India Meteorological Department)</div>
-                </div>
-                <div class="project-meta">
-                  <div>📍 <strong>Location:</strong> Delhi</div>
-                  <div>🏢 <strong>Client:</strong> IIT Roorkee &amp; IMD</div>
-                </div>
-              </div>
-
-              <div class="project-card" data-cat="geo">
-                <div>
-                  <span class="project-tag tag-geo">Geophysics</span>
-                  <div class="project-id">Project #23</div>
-                  <div class="project-title">Seismological Survey and Mapping for Hydrological Study (Joint Project of NSC and COSTAL)</div>
-                </div>
-                <div class="project-meta">
-                  <div>📍 <strong>Location:</strong> Dornala, Andhra Pradesh</div>
-                  <div>🏢 <strong>Client:</strong> NSC &amp; COSTAL</div>
-                </div>
-              </div>
-
-              <div class="project-card" data-cat="geo">
-                <div>
-                  <span class="project-tag tag-geo">Geophysics</span>
-                  <div class="project-id">Project #24</div>
-                  <div class="project-title">Advanced Underground Utility Detection, GPR Survey and GIS-Based Mapping for IOCL Refinery</div>
-                </div>
-                <div class="project-meta">
-                  <div>📍 <strong>Location:</strong> Mathura, Uttar Pradesh</div>
-                  <div>🏢 <strong>Client:</strong> IOCL</div>
-                </div>
-              </div>
-
-              <div class="project-card" data-cat="geo">
-                <div>
-                  <span class="project-tag tag-geo">Geophysics</span>
-                  <div class="project-id">Project #25</div>
-                  <div class="project-title">Advanced Underground Utility Detection, GPR Survey and GIS-Based Mapping for ONGC Hazira Refinery</div>
-                </div>
-                <div class="project-meta">
-                  <div>📍 <strong>Location:</strong> Surat, Gujarat</div>
-                  <div>🏢 <strong>Client:</strong> ONGC</div>
-                </div>
-              </div>
-
-              <div class="project-card" data-cat="geo">
-                <div>
-                  <span class="project-tag tag-geo">Geophysics</span>
-                  <div class="project-id">Project #26</div>
-                  <div class="project-title">Underground Utility Detection and GPR-Based GIS Mapping for JANCO BUILDCON Pvt. Ltd.</div>
-                </div>
-                <div class="project-meta">
-                  <div>📍 <strong>Location:</strong> Delhi</div>
-                  <div>🏢 <strong>Client:</strong> JANCO Buildcon</div>
-                </div>
-              </div>
-
-              <div class="project-card" data-cat="geo">
-                <div>
-                  <span class="project-tag tag-geo">Geophysics</span>
-                  <div class="project-id">Project #27</div>
-                  <div class="project-title">Underground Utility Detection and GPR-Based GIS Mapping for SPML</div>
-                </div>
-                <div class="project-meta">
-                  <div>📍 <strong>Location:</strong> Delhi</div>
-                  <div>🏢 <strong>Client:</strong> SPML</div>
-                </div>
-              </div>
-
-              <div class="project-card" data-cat="geo">
-                <div>
-                  <span class="project-tag tag-geo">Geophysics</span>
-                  <div class="project-id">Project #28</div>
-                  <div class="project-title">Advanced Underground Utility Detection, GPR Survey and GIS-Based Mapping for ONGC Refinery</div>
-                </div>
-                <div class="project-meta">
-                  <div>📍 <strong>Location:</strong> Uran, Mumbai, Maharashtra</div>
-                  <div>🏢 <strong>Client:</strong> ONGC</div>
-                </div>
-              </div>
-
-              <div class="project-card" data-cat="geo">
-                <div>
-                  <span class="project-tag tag-geo">Geophysics</span>
-                  <div class="project-id">Project #29</div>
-                  <div class="project-title">Underground Utility Detection, GPR Survey and GIS Mapping for IRCON Infrastructure Projects</div>
-                </div>
-                <div class="project-meta">
-                  <div>📍 <strong>Location:</strong> Jaipur and Jodhpur, Rajasthan</div>
-                  <div>🏢 <strong>Client:</strong> IRCON</div>
-                </div>
-              </div>
-
-              <div class="project-card" data-cat="geo">
-                <div>
-                  <span class="project-tag tag-geo">Geophysics</span>
-                  <div class="project-id">Project #30</div>
-                  <div class="project-title">Underground Utility Detection, GPR Survey and GIS-Based Mapping for Amritsar Municipal Corporation</div>
-                </div>
-                <div class="project-meta">
-                  <div>📍 <strong>Location:</strong> Punjab</div>
-                  <div>🏢 <strong>Client:</strong> Amritsar Municipal Corp.</div>
-                </div>
-              </div>
-
-              <div class="project-card" data-cat="geo">
-                <div>
-                  <span class="project-tag tag-geo">Geophysics</span>
-                  <div class="project-id">Project #31</div>
-                  <div class="project-title">Underground Utility Detection, GPR Survey and GIS-Based Mapping for IVRCL Vivekananda Flyover Project</div>
-                </div>
-                <div class="project-meta">
-                  <div>📍 <strong>Location:</strong> Kolkata, West Bengal</div>
-                  <div>🏢 <strong>Client:</strong> IVRCL</div>
-                </div>
-              </div>
-
-              <div class="project-card" data-cat="geo">
-                <div>
-                  <span class="project-tag tag-geo">Geophysics</span>
-                  <div class="project-id">Project #32</div>
-                  <div class="project-title">Underground Utility Detection, GPR Survey and GIS-Based Mapping for EAGA Energy</div>
-                </div>
-                <div class="project-meta">
-                  <div>📍 <strong>Location:</strong> Kolkata, West Bengal</div>
-                  <div>🏢 <strong>Client:</strong> EAGA Energy</div>
-                </div>
-              </div>
-
-              <div class="project-card" data-cat="gis">
-                <div>
-                  <span class="project-tag tag-gis">Geospatial Technology</span>
-                  <div class="project-id">Project #33</div>
-                  <div class="project-title">GIS Study and Preparation of Catchment Area Treatment Plan for Rowghat Iron Ore Mine</div>
-                </div>
-                <div class="project-meta">
-                  <div>📍 <strong>Location:</strong> Chhattisgarh</div>
-                  <div>🏢 <strong>Client:</strong> Bhilai Steel Plant (BSP), SAIL</div>
-                </div>
-              </div>
-
-              <div class="project-card" data-cat="gis">
-                <div>
-                  <span class="project-tag tag-gis">Geospatial Technology</span>
-                  <div class="project-id">Project #34</div>
-                  <div class="project-title">Preparation of GIS-Based Master Plan of Pt. Ravishankar Shukla University using UAV Aerial Mapping</div>
-                </div>
-                <div class="project-meta">
-                  <div>📍 <strong>Location:</strong> Raipur, Chhattisgarh</div>
-                  <div>🏢 <strong>Client:</strong> Pt. Ravishankar Shukla University</div>
-                </div>
-              </div>
-
-              <div class="project-card" data-cat="gis">
-                <div>
-                  <span class="project-tag tag-gis">Geospatial Technology</span>
-                  <div class="project-id">Project #35</div>
-                  <div class="project-title">Village Information System for e-Governance</div>
-                </div>
-                <div class="project-meta">
-                  <div>📍 <strong>Location:</strong> India</div>
-                  <div>🏢 <strong>Client:</strong> DST, Government of India</div>
-                </div>
-              </div>
-
-              <div class="project-card" data-cat="gis">
-                <div>
-                  <span class="project-tag tag-gis">Geospatial Technology</span>
-                  <div class="project-id">Project #36</div>
-                  <div class="project-title">Geo-referencing, Digitization and Spatial Database Creation for Cadastral Maps of Gap Areas</div>
-                </div>
-                <div class="project-meta">
-                  <div>📍 <strong>Location:</strong> Chhattisgarh</div>
-                  <div>🏢 <strong>Client:</strong> Land Records Dept (LRD), CG</div>
-                </div>
-              </div>
-
-              <div class="project-card" data-cat="gis">
-                <div>
-                  <span class="project-tag tag-gis">Geospatial Technology</span>
-                  <div class="project-id">Project #37</div>
-                  <div class="project-title">Feature Extraction of Parcel Boundaries and Building Footprints for Ten Urban Cities Using Aerial Photography</div>
-                </div>
-                <div class="project-meta">
-                  <div>📍 <strong>Location:</strong> Chhattisgarh</div>
-                  <div>🏢 <strong>Client:</strong> Land Records Dept (LRD), CG</div>
-                </div>
-              </div>
-
-              <div class="project-card" data-cat="gis">
-                <div>
-                  <span class="project-tag tag-gis">Geospatial Technology</span>
-                  <div class="project-id">Project #38</div>
-                  <div class="project-title">Digitization, Geo-referencing and Coordinate Transformation of Cadastral Maps (1:4000 to 1:500 Scale)</div>
-                </div>
-                <div class="project-meta">
-                  <div>📍 <strong>Location:</strong> Major Cities of Chhattisgarh</div>
-                  <div>🏢 <strong>Client:</strong> Land Records Dept (LRD), CG</div>
-                </div>
-              </div>
-
-              <div class="project-card" data-cat="gis">
-                <div>
-                  <span class="project-tag tag-gis">Geospatial Technology</span>
-                  <div class="project-id">Project #39</div>
-                  <div class="project-title">Delhi State Spatial Data Infrastructure (DSSDI) Project</div>
-                </div>
-                <div class="project-meta">
-                  <div>📍 <strong>Location:</strong> Delhi</div>
-                  <div>🏢 <strong>Client:</strong> Govt of NCT of Delhi</div>
-                </div>
-              </div>
-
-              <div class="project-card" data-cat="uav">
-                <div>
-                  <span class="project-tag tag-uav">Geomatics / UAV / DGPS</span>
-                  <div class="project-id">Project #40</div>
-                  <div class="project-title">Boundary Demarcation and 3D Geospatial Mapping of Solid Waste Dump Site</div>
-                </div>
-                <div class="project-meta">
-                  <div>📍 <strong>Location:</strong> Bhilai Township, Chhattisgarh</div>
-                  <div>🏢 <strong>Client:</strong> Bhilai Steel Plant (BSP), SAIL</div>
-                </div>
-              </div>
-
-              <div class="project-card" data-cat="uav">
-                <div>
-                  <span class="project-tag tag-uav">Geomatics / UAV / DGPS</span>
-                  <div class="project-id">Project #41</div>
-                  <div class="project-title">Advanced Survey and Mapping for Astro Science Centre (1-Hectare Campus)</div>
-                </div>
-                <div class="project-meta">
-                  <div>📍 <strong>Location:</strong> CG Regional Science Centre, Raipur</div>
-                  <div>🏢 <strong>Client:</strong> NCSM &amp; Govt of CG</div>
-                </div>
-              </div>
-
-              <div class="project-card" data-cat="uav">
-                <div>
-                  <span class="project-tag tag-uav">Geomatics / UAV / DGPS</span>
-                  <div class="project-id">Project #42</div>
-                  <div class="project-title">Proof of Concept (PoC) for UAV Survey</div>
-                </div>
-                <div class="project-meta">
-                  <div>📍 <strong>Location:</strong> Dholera Smart City, Gujarat</div>
-                  <div>🏢 <strong>Client:</strong> Ragunath Construction</div>
-                </div>
-              </div>
-
-              <div class="project-card" data-cat="uav">
-                <div>
-                  <span class="project-tag tag-uav">Geomatics / UAV / DGPS</span>
-                  <div class="project-id">Project #43</div>
-                  <div class="project-title">Preparation of Detailed Project Report (DPR) of Greenfield Jhiriya West Open Cast Project including UAV Survey and Mapping</div>
-                </div>
-                <div class="project-meta">
-                  <div>📍 <strong>Location:</strong> Madhya Pradesh</div>
-                  <div>🏢 <strong>Client:</strong> SECL</div>
-                </div>
-              </div>
-
-              <div class="project-card" data-cat="uav">
-                <div>
-                  <span class="project-tag tag-uav">Geomatics / UAV / DGPS</span>
-                  <div class="project-id">Project #44</div>
-                  <div class="project-title">Design, Estimate and Planning for Narwa Restoration using High-Resolution 3D UAV Mapping</div>
-                </div>
-                <div class="project-meta">
-                  <div>📍 <strong>Location:</strong> Pauha–Kurmigundra, Durg, CG</div>
-                  <div>🏢 <strong>Client:</strong> Zila Panchayat, Durg</div>
-                </div>
-              </div>
-
-              <div class="project-card" data-cat="uav">
-                <div>
-                  <span class="project-tag tag-uav">Geomatics / UAV / DGPS</span>
-                  <div class="project-id">Project #45</div>
-                  <div class="project-title">Survey, Design, Drawings, Estimates and Report for Group Water Supply Scheme under Jal Jeevan Mission</div>
-                </div>
-                <div class="project-meta">
-                  <div>📍 <strong>Location:</strong> Dhamtari &amp; Balod, CG</div>
-                  <div>🏢 <strong>Client:</strong> PHED, Govt of CG</div>
-                </div>
-              </div>
-
-              <div class="project-card" data-cat="uav">
-                <div>
-                  <span class="project-tag tag-uav">Geomatics / UAV / DGPS</span>
-                  <div class="project-id">Project #46</div>
-                  <div class="project-title">Establishment of Ground Control Points (GCPs) for Nazul Survey</div>
-                </div>
-                <div class="project-meta">
-                  <div>📍 <strong>Location:</strong> Nava Raipur, Chhattisgarh</div>
-                  <div>🏢 <strong>Client:</strong> NRDA</div>
-                </div>
-              </div>
-
+              <div class="project-card" data-cat="hydro"><div><span class="project-tag tag-hydro">Hydrogeology</span><div class="project-id">Project #1</div><div class="project-title">Integrated Hydrological Study on the Impact of Coal Mining on the Base Flow in the Downstream of Jhiria West Open Cast Project (1.5 MTY)</div></div><div class="project-meta"><div>📍 <strong>Location:</strong> Hasdeo Area, Chhattisgarh</div><div>🏢 <strong>Client:</strong> South Eastern Coalfields Limited (SECL)</div></div></div>
+              <div class="project-card" data-cat="hydro"><div><span class="project-tag tag-hydro">Hydrogeology</span><div class="project-id">Project #2</div><div class="project-title">Ground Water Prospect Maps for Chhattisgarh State under Rajiv Gandhi National Drinking Water Mission (Phase-IV)</div></div><div class="project-meta"><div>📍 <strong>Location:</strong> Chhattisgarh</div><div>🏢 <strong>Client:</strong> NRSC, ISRO, Hyderabad, Govt of India</div></div></div>
+              <div class="project-card" data-cat="hydro"><div><span class="project-tag tag-hydro">Hydrogeology</span><div class="project-id">Project #3</div><div class="project-title">Ground Water Quality Maps for Chhattisgarh State under Rajiv Gandhi National Drinking Water Mission (Phase-IV)</div></div><div class="project-meta"><div>📍 <strong>Location:</strong> Chhattisgarh</div><div>🏢 <strong>Client:</strong> NRSC, ISRO, Hyderabad, Govt of India</div></div></div>
+              <div class="project-card" data-cat="hydro"><div><span class="project-tag tag-hydro">Hydrogeology</span><div class="project-id">Project #4</div><div class="project-title">Identification of Potential Zones for Ground Water Development in Severe Drought Affected Villages of Rajnandgaon District (1:10,000 Scale)</div></div><div class="project-meta"><div>📍 <strong>Location:</strong> Rajnandgaon District, Chhattisgarh</div><div>🏢 <strong>Client:</strong> PHED, Govt of Chhattisgarh</div></div></div>
+              <div class="project-card" data-cat="hydro"><div><span class="project-tag tag-hydro">Hydrogeology</span><div class="project-id">Project #5</div><div class="project-title">Identification of Potential Zones for Ground Water Development in Severe Drought Affected Villages of Bemetara District (1:10,000 Scale)</div></div><div class="project-meta"><div>📍 <strong>Location:</strong> Bemetara District, Chhattisgarh</div><div>🏢 <strong>Client:</strong> PHED, Govt of Chhattisgarh</div></div></div>
+              <div class="project-card" data-cat="hydro"><div><span class="project-tag tag-hydro">Hydrogeology</span><div class="project-id">Project #6</div><div class="project-title">Identification of Potential Zones for Ground Water Development in Severe Drought Affected Villages of Mungeli District (1:10,000 Scale)</div></div><div class="project-meta"><div>📍 <strong>Location:</strong> Mungeli District, Chhattisgarh</div><div>🏢 <strong>Client:</strong> PHED, Govt of Chhattisgarh</div></div></div>
+              <div class="project-card" data-cat="hydro"><div><span class="project-tag tag-hydro">Hydrogeology</span><div class="project-id">Project #7</div><div class="project-title">Surface Drainage Plan including Surface Water Conservation Plan for Area of Influence Affected by Mining Operations of Manikpur Open Cast Coal Mine</div></div><div class="project-meta"><div>📍 <strong>Location:</strong> Korba Area, Chhattisgarh</div><div>🏢 <strong>Client:</strong> SECL, Government of India</div></div></div>
+              <div class="project-card" data-cat="hydro"><div><span class="project-tag tag-hydro">Hydrogeology</span><div class="project-id">Project #8</div><div class="project-title">Hydrographic Survey and Data Processing for Sedimentation Analysis and Modelling of Existing Catchment Capacity of Panchet Reservoir</div></div><div class="project-meta"><div>📍 <strong>Location:</strong> Jharkhand</div><div>🏢 <strong>Client:</strong> Panchet Reservoir Project</div></div></div>
+              <div class="project-card" data-cat="eng"><div><span class="project-tag tag-eng">Engineering Geology</span><div class="project-id">Project #9</div><div class="project-title">Inspection of Lotlota Ash Dyke for Strengthening/Buttressing at Hasdeo Thermal Power Station (HTPS)</div></div><div class="project-meta"><div>📍 <strong>Location:</strong> Korba West, Chhattisgarh</div><div>🏢 <strong>Client:</strong> CSPGCL</div></div></div>
+              <div class="project-card" data-cat="eng"><div><span class="project-tag tag-eng">Engineering Geology</span><div class="project-id">Project #10</div><div class="project-title">Advanced Surveying and Slope Stability Analysis of Podimar Ash Dyke at Hasdeo Thermal Power Station</div></div><div class="project-meta"><div>📍 <strong>Location:</strong> Korba, Chhattisgarh</div><div>🏢 <strong>Client:</strong> CSPGCL</div></div></div>
+              <div class="project-card" data-cat="eng"><div><span class="project-tag tag-eng">Engineering Geology</span><div class="project-id">Project #11</div><div class="project-title">Advanced Surveying and Slope Stability Analysis of Daganiyakhar Ash Dyke at Hasdeo Thermal Power Station</div></div><div class="project-meta"><div>📍 <strong>Location:</strong> Korba, Chhattisgarh</div><div>🏢 <strong>Client:</strong> CSPGCL</div></div></div>
+              <div class="project-card" data-cat="eng"><div><span class="project-tag tag-eng">Engineering Geology</span><div class="project-id">Project #12</div><div class="project-title">Advanced Surveying and Slope Stability Analysis of Lotlota Ash Dyke at Hasdeo Thermal Power Station</div></div><div class="project-meta"><div>📍 <strong>Location:</strong> Korba, Chhattisgarh</div><div>🏢 <strong>Client:</strong> CSPGCL</div></div></div>
+              <div class="project-card" data-cat="eng"><div><span class="project-tag tag-eng">Engineering Geology</span><div class="project-id">Project #13</div><div class="project-title">Annual Certification of Dindholbhata Ash Dyke in accordance with MoEF&amp;CC Notification dated 31.12.2021</div></div><div class="project-meta"><div>📍 <strong>Location:</strong> Chhattisgarh</div><div>🏢 <strong>Client:</strong> CSPGCL</div></div></div>
+              <div class="project-card" data-cat="eng"><div><span class="project-tag tag-eng">Engineering Geology</span><div class="project-id">Project #14</div><div class="project-title">Annual Certification of Jhabu Ash Dyke in accordance with MoEF&amp;CC Notification dated 31.12.2021</div></div><div class="project-meta"><div>📍 <strong>Location:</strong> Chhattisgarh</div><div>🏢 <strong>Client:</strong> CSPGCL</div></div></div>
+              <div class="project-card" data-cat="eng"><div><span class="project-tag tag-eng">Engineering Geology</span><div class="project-id">Project #15</div><div class="project-title">Annual Certification of Gorhi/Pandripani Ash Dyke in accordance with MoEF&amp;CC Notification dated 31.12.2021</div></div><div class="project-meta"><div>📍 <strong>Location:</strong> Chhattisgarh</div><div>🏢 <strong>Client:</strong> CSPGCL</div></div></div>
+              <div class="project-card" data-cat="eng"><div><span class="project-tag tag-eng">Engineering Geology</span><div class="project-id">Project #16</div><div class="project-title">Annual Certification of Auraikala Ash Dyke in accordance with MoEF&amp;CC Notification dated 31.12.2021</div></div><div class="project-meta"><div>📍 <strong>Location:</strong> Chhattisgarh</div><div>🏢 <strong>Client:</strong> CSPGCL</div></div></div>
+              <div class="project-card" data-cat="geo"><div><span class="project-tag tag-geo">Geophysics</span><div class="project-id">Project #17</div><div class="project-title">Cross Hole Seismic Test and Data Processing for 2 × 200 MW Thermal Power Plant</div></div><div class="project-meta"><div>📍 <strong>Location:</strong> Raichur, Karnataka</div></div></div>
+              <div class="project-card" data-cat="geo"><div><span class="project-tag tag-geo">Geophysics</span><div class="project-id">Project #18</div><div class="project-title">Cross Hole and Down Hole Seismic Test and Data Processing for 2 × 200 MW Thermal Power Plant</div></div><div class="project-meta"><div>📍 <strong>Location:</strong> Rajahmundry, Andhra Pradesh</div></div></div>
+              <div class="project-card" data-cat="geo"><div><span class="project-tag tag-geo">Geophysics</span><div class="project-id">Project #19</div><div class="project-title">Refraction Seismic Test and Data Processing for Thermal Power Plant</div></div><div class="project-meta"><div>📍 <strong>Location:</strong> Barauni, Bihar</div></div></div>
+              <div class="project-card" data-cat="geo"><div><span class="project-tag tag-geo">Geophysics</span><div class="project-id">Project #20</div><div class="project-title">Refraction Seismic Survey and Data Processing for Chenani–Nashri Road Tunnel</div></div><div class="project-meta"><div>📍 <strong>Location:</strong> Udhampur, Jammu &amp; Kashmir</div></div></div>
+              <div class="project-card" data-cat="geo"><div><span class="project-tag tag-geo">Geophysics</span><div class="project-id">Project #21</div><div class="project-title">Refraction Seismic and Electrical Resistivity Survey for Hydrological Project</div></div><div class="project-meta"><div>📍 <strong>Location:</strong> Tato, Arunachal Pradesh</div></div></div>
+              <div class="project-card" data-cat="geo"><div><span class="project-tag tag-geo">Geophysics</span><div class="project-id">Project #22</div><div class="project-title">Seismological Study (Joint Project of IIT Roorkee and India Meteorological Department)</div></div><div class="project-meta"><div>📍 <strong>Location:</strong> Delhi</div><div>🏢 <strong>Client:</strong> IIT Roorkee &amp; IMD</div></div></div>
+              <div class="project-card" data-cat="geo"><div><span class="project-tag tag-geo">Geophysics</span><div class="project-id">Project #23</div><div class="project-title">Seismological Survey and Mapping for Hydrological Study (Joint Project of NSC and COSTAL)</div></div><div class="project-meta"><div>📍 <strong>Location:</strong> Dornala, Andhra Pradesh</div><div>🏢 <strong>Client:</strong> NSC &amp; COSTAL</div></div></div>
+              <div class="project-card" data-cat="geo"><div><span class="project-tag tag-geo">Geophysics</span><div class="project-id">Project #24</div><div class="project-title">Advanced Underground Utility Detection, GPR Survey and GIS-Based Mapping for IOCL Refinery</div></div><div class="project-meta"><div>📍 <strong>Location:</strong> Mathura, Uttar Pradesh</div><div>🏢 <strong>Client:</strong> IOCL</div></div></div>
+              <div class="project-card" data-cat="geo"><div><span class="project-tag tag-geo">Geophysics</span><div class="project-id">Project #25</div><div class="project-title">Advanced Underground Utility Detection, GPR Survey and GIS-Based Mapping for ONGC Hazira Refinery</div></div><div class="project-meta"><div>📍 <strong>Location:</strong> Surat, Gujarat</div><div>🏢 <strong>Client:</strong> ONGC</div></div></div>
+              <div class="project-card" data-cat="geo"><div><span class="project-tag tag-geo">Geophysics</span><div class="project-id">Project #26</div><div class="project-title">Underground Utility Detection and GPR-Based GIS Mapping for JANCO BUILDCON Pvt. Ltd.</div></div><div class="project-meta"><div>📍 <strong>Location:</strong> Delhi</div><div>🏢 <strong>Client:</strong> JANCO Buildcon</div></div></div>
+              <div class="project-card" data-cat="geo"><div><span class="project-tag tag-geo">Geophysics</span><div class="project-id">Project #27</div><div class="project-title">Underground Utility Detection and GPR-Based GIS Mapping for SPML</div></div><div class="project-meta"><div>📍 <strong>Location:</strong> Delhi</div><div>🏢 <strong>Client:</strong> SPML</div></div></div>
+              <div class="project-card" data-cat="geo"><div><span class="project-tag tag-geo">Geophysics</span><div class="project-id">Project #28</div><div class="project-title">Advanced Underground Utility Detection, GPR Survey and GIS-Based Mapping for ONGC Refinery</div></div><div class="project-meta"><div>📍 <strong>Location:</strong> Uran, Mumbai, Maharashtra</div><div>🏢 <strong>Client:</strong> ONGC</div></div></div>
+              <div class="project-card" data-cat="geo"><div><span class="project-tag tag-geo">Geophysics</span><div class="project-id">Project #29</div><div class="project-title">Underground Utility Detection, GPR Survey and GIS Mapping for IRCON Infrastructure Projects</div></div><div class="project-meta"><div>📍 <strong>Location:</strong> Jaipur and Jodhpur, Rajasthan</div><div>🏢 <strong>Client:</strong> IRCON</div></div></div>
+              <div class="project-card" data-cat="geo"><div><span class="project-tag tag-geo">Geophysics</span><div class="project-id">Project #30</div><div class="project-title">Underground Utility Detection, GPR Survey and GIS-Based Mapping for Amritsar Municipal Corporation</div></div><div class="project-meta"><div>📍 <strong>Location:</strong> Punjab</div><div>🏢 <strong>Client:</strong> Amritsar Municipal Corp.</div></div></div>
+              <div class="project-card" data-cat="geo"><div><span class="project-tag tag-geo">Geophysics</span><div class="project-id">Project #31</div><div class="project-title">Underground Utility Detection, GPR Survey and GIS-Based Mapping for IVRCL Vivekananda Flyover Project</div></div><div class="project-meta"><div>📍 <strong>Location:</strong> Kolkata, West Bengal</div><div>🏢 <strong>Client:</strong> IVRCL</div></div></div>
+              <div class="project-card" data-cat="geo"><div><span class="project-tag tag-geo">Geophysics</span><div class="project-id">Project #32</div><div class="project-title">Underground Utility Detection, GPR Survey and GIS-Based Mapping for EAGA Energy</div></div><div class="project-meta"><div>📍 <strong>Location:</strong> Kolkata, West Bengal</div><div>🏢 <strong>Client:</strong> EAGA Energy</div></div></div>
+              <div class="project-card" data-cat="gis"><div><span class="project-tag tag-gis">Geospatial Technology</span><div class="project-id">Project #33</div><div class="project-title">GIS Study and Preparation of Catchment Area Treatment Plan for Rowghat Iron Ore Mine</div></div><div class="project-meta"><div>📍 <strong>Location:</strong> Chhattisgarh</div><div>🏢 <strong>Client:</strong> Bhilai Steel Plant (BSP), SAIL</div></div></div>
+              <div class="project-card" data-cat="gis"><div><span class="project-tag tag-gis">Geospatial Technology</span><div class="project-id">Project #34</div><div class="project-title">Preparation of GIS-Based Master Plan of Pt. Ravishankar Shukla University using UAV Aerial Mapping</div></div><div class="project-meta"><div>📍 <strong>Location:</strong> Raipur, Chhattisgarh</div><div>🏢 <strong>Client:</strong> Pt. Ravishankar Shukla University</div></div></div>
+              <div class="project-card" data-cat="gis"><div><span class="project-tag tag-gis">Geospatial Technology</span><div class="project-id">Project #35</div><div class="project-title">Village Information System for e-Governance</div></div><div class="project-meta"><div>📍 <strong>Location:</strong> India</div><div>🏢 <strong>Client:</strong> DST, Government of India</div></div></div>
+              <div class="project-card" data-cat="gis"><div><span class="project-tag tag-gis">Geospatial Technology</span><div class="project-id">Project #36</div><div class="project-title">Geo-referencing, Digitization and Spatial Database Creation for Cadastral Maps of Gap Areas</div></div><div class="project-meta"><div>📍 <strong>Location:</strong> Chhattisgarh</div><div>🏢 <strong>Client:</strong> Land Records Dept (LRD), CG</div></div></div>
+              <div class="project-card" data-cat="gis"><div><span class="project-tag tag-gis">Geospatial Technology</span><div class="project-id">Project #37</div><div class="project-title">Feature Extraction of Parcel Boundaries and Building Footprints for Ten Urban Cities Using Aerial Photography</div></div><div class="project-meta"><div>📍 <strong>Location:</strong> Chhattisgarh</div><div>🏢 <strong>Client:</strong> Land Records Dept (LRD), CG</div></div></div>
+              <div class="project-card" data-cat="gis"><div><span class="project-tag tag-gis">Geospatial Technology</span><div class="project-id">Project #38</div><div class="project-title">Digitization, Geo-referencing and Coordinate Transformation of Cadastral Maps (1:4000 to 1:500 Scale)</div></div><div class="project-meta"><div>📍 <strong>Location:</strong> Major Cities of Chhattisgarh</div><div>🏢 <strong>Client:</strong> Land Records Dept (LRD), CG</div></div></div>
+              <div class="project-card" data-cat="gis"><div><span class="project-tag tag-gis">Geospatial Technology</span><div class="project-id">Project #39</div><div class="project-title">Delhi State Spatial Data Infrastructure (DSSDI) Project</div></div><div class="project-meta"><div>📍 <strong>Location:</strong> Delhi</div><div>🏢 <strong>Client:</strong> Govt of NCT of Delhi</div></div></div>
+              <div class="project-card" data-cat="uav"><div><span class="project-tag tag-uav">Geomatics / UAV / DGPS</span><div class="project-id">Project #40</div><div class="project-title">Boundary Demarcation and 3D Geospatial Mapping of Solid Waste Dump Site</div></div><div class="project-meta"><div>📍 <strong>Location:</strong> Bhilai Township, Chhattisgarh</div><div>🏢 <strong>Client:</strong> Bhilai Steel Plant (BSP), SAIL</div></div></div>
+              <div class="project-card" data-cat="uav"><div><span class="project-tag tag-uav">Geomatics / UAV / DGPS</span><div class="project-id">Project #41</div><div class="project-title">Advanced Survey and Mapping for Astro Science Centre (1-Hectare Campus)</div></div><div class="project-meta"><div>📍 <strong>Location:</strong> CG Regional Science Centre, Raipur</div><div>🏢 <strong>Client:</strong> NCSM &amp; Govt of CG</div></div></div>
+              <div class="project-card" data-cat="uav"><div><span class="project-tag tag-uav">Geomatics / UAV / DGPS</span><div class="project-id">Project #42</div><div class="project-title">Proof of Concept (PoC) for UAV Survey</div></div><div class="project-meta"><div>📍 <strong>Location:</strong> Dholera Smart City, Gujarat</div><div>🏢 <strong>Client:</strong> Ragunath Construction</div></div></div>
+              <div class="project-card" data-cat="uav"><div><span class="project-tag tag-uav">Geomatics / UAV / DGPS</span><div class="project-id">Project #43</div><div class="project-title">Preparation of Detailed Project Report (DPR) of Greenfield Jhiriya West Open Cast Project including UAV Survey and Mapping</div></div><div class="project-meta"><div>📍 <strong>Location:</strong> Madhya Pradesh</div><div>🏢 <strong>Client:</strong> SECL</div></div></div>
+              <div class="project-card" data-cat="uav"><div><span class="project-tag tag-uav">Geomatics / UAV / DGPS</span><div class="project-id">Project #44</div><div class="project-title">Design, Estimate and Planning for Narwa Restoration using High-Resolution 3D UAV Mapping</div></div><div class="project-meta"><div>📍 <strong>Location:</strong> Pauha–Kurmigundra, Durg, CG</div><div>🏢 <strong>Client:</strong> Zila Panchayat, Durg</div></div></div>
+              <div class="project-card" data-cat="uav"><div><span class="project-tag tag-uav">Geomatics / UAV / DGPS</span><div class="project-id">Project #45</div><div class="project-title">Survey, Design, Drawings, Estimates and Report for Group Water Supply Scheme under Jal Jeevan Mission</div></div><div class="project-meta"><div>📍 <strong>Location:</strong> Dhamtari &amp; Balod, CG</div><div>🏢 <strong>Client:</strong> PHED, Govt of CG</div></div></div>
+              <div class="project-card" data-cat="uav"><div><span class="project-tag tag-uav">Geomatics / UAV / DGPS</span><div class="project-id">Project #46</div><div class="project-title">Establishment of Ground Control Points (GCPs) for Nazul Survey</div></div><div class="project-meta"><div>📍 <strong>Location:</strong> Nava Raipur, Chhattisgarh</div><div>🏢 <strong>Client:</strong> NRDA</div></div></div>
               <div class="project-card" data-cat="uav"><div><span class="project-tag tag-uav">Geomatics / DGPS</span><div class="project-id">Project #47</div><div class="project-title">Boundary Demarcation of Udela Quartz Mine</div></div><div class="project-meta"><div>📍 Basna, Mahasamund, CG</div><div>🏢 Private Mine</div></div></div>
               <div class="project-card" data-cat="uav"><div><span class="project-tag tag-uav">Geomatics / DGPS</span><div class="project-id">Project #48</div><div class="project-title">Boundary Demarcation of Panchmukhi Limestone Mine</div></div><div class="project-meta"><div>📍 Bitkuli, Raipur, CG</div><div>🏢 Private Mine</div></div></div>
               <div class="project-card" data-cat="uav"><div><span class="project-tag tag-uav">Geomatics / DGPS</span><div class="project-id">Project #49</div><div class="project-title">Boundary Demarcation of Hahaladi Iron Ore Mine</div></div><div class="project-meta"><div>📍 Bhanupratappur, Kanker, CG</div><div>🏢 Monnet Ispat</div></div></div>
               <div class="project-card" data-cat="uav"><div><span class="project-tag tag-uav">Geomatics / DGPS</span><div class="project-id">Project #50</div><div class="project-title">Boundary Demarcation of Aridongri Iron Ore Mine</div></div><div class="project-meta"><div>📍 Kachche, Kanker, CG</div><div>🏢 CMDC</div></div></div>
-
               <div class="project-card" data-cat="uav"><div><span class="project-tag tag-uav">Geomatics / DGPS</span><div class="project-id">Project #51</div><div class="project-title">Boundary Demarcation of V.C. Chopda Limestone Mine</div></div><div class="project-meta"><div>📍 Tilda, Raipur, CG</div><div>🏢 Private Mine</div></div></div>
               <div class="project-card" data-cat="uav"><div><span class="project-tag tag-uav">Geomatics / DGPS</span><div class="project-id">Project #52</div><div class="project-title">Land Demarcation of Tourism Board Land, Kodar Dam</div></div><div class="project-meta"><div>📍 Mahasamund, CG</div><div>🏢 CG Tourism Board</div></div></div>
               <div class="project-card" data-cat="uav"><div><span class="project-tag tag-uav">Geomatics / DGPS</span><div class="project-id">Project #53</div><div class="project-title">Land Demarcation of Tourism Board Land, Gangrel Dam</div></div><div class="project-meta"><div>📍 Dhamtari, CG</div><div>🏢 CG Tourism Board</div></div></div>
@@ -1611,7 +1089,6 @@ footer p{margin:0 0 4px;color:var(--amber-dark);font-weight:700}
               <div class="project-card" data-cat="uav"><div><span class="project-tag tag-uav">Geomatics / DGPS</span><div class="project-id">Project #58</div><div class="project-title">Boundary Demarcation of Medesara Limestone Mine</div></div><div class="project-meta"><div>📍 Durg District, CG</div><div>🏢 Private Mine</div></div></div>
               <div class="project-card" data-cat="uav"><div><span class="project-tag tag-uav">Geomatics / DGPS</span><div class="project-id">Project #59</div><div class="project-title">Boundary Demarcation of Magsa Pauni Khauna Prospecting Block</div></div><div class="project-meta"><div>📍 Tilda, Raipur, CG</div><div>🏢 DGM, CG</div></div></div>
               <div class="project-card" data-cat="uav"><div><span class="project-tag tag-uav">Geomatics / DGPS</span><div class="project-id">Project #60</div><div class="project-title">Boundary Demarcation of Karhi Chandi Prospecting Block</div></div><div class="project-meta"><div>📍 Simga, Balodabazar, CG</div><div>🏢 DGM, CG</div></div></div>
-
               <div class="project-card" data-cat="uav"><div><span class="project-tag tag-uav">Geomatics / DGPS</span><div class="project-id">Project #61</div><div class="project-title">Boundary Demarcation of Keshla Limestone Prospecting Block</div></div><div class="project-meta"><div>📍 Tilda, CG</div><div>🏢 DGM, CG</div></div></div>
               <div class="project-card" data-cat="uav"><div><span class="project-tag tag-uav">Geomatics / DGPS</span><div class="project-id">Project #62</div><div class="project-title">Boundary Demarcation of Mohra Limestone Prospecting Block</div></div><div class="project-meta"><div>📍 Tilda, Raipur, CG</div><div>🏢 DGM, CG</div></div></div>
               <div class="project-card" data-cat="uav"><div><span class="project-tag tag-uav">Geomatics / DGPS</span><div class="project-id">Project #63</div><div class="project-title">Boundary Demarcation of Eklama–Chelikama Iron Ore Block</div></div><div class="project-meta"><div>📍 Kabirdham District, CG</div><div>🏢 CMDC</div></div></div>
@@ -1622,7 +1099,6 @@ footer p{margin:0 0 4px;color:var(--amber-dark);font-weight:700}
               <div class="project-card" data-cat="uav"><div><span class="project-tag tag-uav">Geomatics / DGPS</span><div class="project-id">Project #68</div><div class="project-title">FRL Marking of Rampur Reservoir</div></div><div class="project-meta"><div>📍 Korba District, CG</div><div>🏢 WRD</div></div></div>
               <div class="project-card" data-cat="uav"><div><span class="project-tag tag-uav">Geomatics / DGPS</span><div class="project-id">Project #69</div><div class="project-title">FRL Marking of Bhalpahari Reservoir</div></div><div class="project-meta"><div>📍 Korba District, CG</div><div>🏢 WRD</div></div></div>
               <div class="project-card" data-cat="uav"><div><span class="project-tag tag-uav">Geomatics / DGPS</span><div class="project-id">Project #70</div><div class="project-title">FRL Marking of Sondur Dam</div></div><div class="project-meta"><div>📍 Nagri, Kanker, CG</div><div>🏢 WRD</div></div></div>
-
               <div class="project-card" data-cat="uav"><div><span class="project-tag tag-uav">Geomatics / DGPS</span><div class="project-id">Project #71</div><div class="project-title">FTL Marking of Devgaon Tank</div></div><div class="project-meta"><div>📍 Narayanpur District, CG</div><div>🏢 WRD</div></div></div>
               <div class="project-card" data-cat="uav"><div><span class="project-tag tag-uav">Geomatics / DGPS</span><div class="project-id">Project #72</div><div class="project-title">Canal Alignment Survey for Futhamuda Canal</div></div><div class="project-meta"><div>📍 Dhamtari District, CG</div><div>🏢 WRD</div></div></div>
               <div class="project-card" data-cat="uav"><div><span class="project-tag tag-uav">Geomatics / DGPS</span><div class="project-id">Project #73</div><div class="project-title">Boundary Demarcation of Kerwa Coal Block</div></div><div class="project-meta"><div>📍 Korba District, CG</div><div>🏢 CMDC</div></div></div>
@@ -1633,7 +1109,6 @@ footer p{margin:0 0 4px;color:var(--amber-dark);font-weight:700}
               <div class="project-card" data-cat="uav"><div><span class="project-tag tag-uav">Geomatics / DGPS</span><div class="project-id">Project #78</div><div class="project-title">Boundary Demarcation of Kandraja Bauxite Block</div></div><div class="project-meta"><div>📍 Surguja District, CG</div><div>🏢 DGM, CG</div></div></div>
               <div class="project-card" data-cat="uav"><div><span class="project-tag tag-uav">Geomatics / DGPS</span><div class="project-id">Project #79</div><div class="project-title">Compensatory Afforestation (CA) Land Survey for Aridongri Mine</div></div><div class="project-meta"><div>📍 Raigarh District, CG</div><div>🏢 CMDC</div></div></div>
               <div class="project-card" data-cat="uav"><div><span class="project-tag tag-uav">Geomatics / DGPS</span><div class="project-id">Project #80</div><div class="project-title">Boundary Demarcation of Gidhmuri Paturiya Coal Block</div></div><div class="project-meta"><div>📍 Pali, Korba, CG</div><div>🏢 CSPGCL</div></div></div>
-
               <div class="project-card" data-cat="uav"><div><span class="project-tag tag-uav">Geomatics / DGPS</span><div class="project-id">Project #81</div><div class="project-title">Boundary Demarcation of Kesla-II Limestone Prospecting Block</div></div><div class="project-meta"><div>📍 Tilda, Raipur, CG</div><div>🏢 DGM, CG</div></div></div>
               <div class="project-card" data-cat="uav"><div><span class="project-tag tag-uav">Geomatics / DGPS</span><div class="project-id">Project #82</div><div class="project-title">Boundary Demarcation of Madanpur South Coal Block</div></div><div class="project-meta"><div>📍 Korba District, CG</div><div>🏢 APMDC</div></div></div>
               <div class="project-card" data-cat="uav"><div><span class="project-tag tag-uav">Geomatics / DGPS</span><div class="project-id">Project #83</div><div class="project-title">Boundary Demarcation of Suliyar South Coal Block</div></div><div class="project-meta"><div>📍 Singrauli, MP</div><div>🏢 APMDC</div></div></div>
@@ -1644,7 +1119,6 @@ footer p{margin:0 0 4px;color:var(--amber-dark);font-weight:700}
               <div class="project-card" data-cat="uav"><div><span class="project-tag tag-uav">Geomatics / DGPS</span><div class="project-id">Project #88</div><div class="project-title">Boundary Demarcation for CG Council of Science &amp; Technology</div></div><div class="project-meta"><div>📍 Raipur, Chhattisgarh</div><div>🏢 CCOST</div></div></div>
               <div class="project-card" data-cat="uav"><div><span class="project-tag tag-uav">Geomatics / DGPS</span><div class="project-id">Project #89</div><div class="project-title">Forest Land Demarcation (10.081 ha) for MGR Rail Line</div></div><div class="project-meta"><div>📍 Raigarh District, CG</div><div>🏢 NTPC Ltd.</div></div></div>
               <div class="project-card" data-cat="uav"><div><span class="project-tag tag-uav">Geomatics / DGPS</span><div class="project-id">Project #90</div><div class="project-title">Boundary Demarcation of Pakhritola North Bauxite Block</div></div><div class="project-meta"><div>📍 Bagicha, Jashpur, CG</div><div>🏢 DGM, CG</div></div></div>
-
               <div class="project-card" data-cat="uav"><div><span class="project-tag tag-uav">Geomatics / DGPS</span><div class="project-id">Project #91</div><div class="project-title">Boundary Demarcation of Pakhritola South Bauxite Block</div></div><div class="project-meta"><div>📍 Bagicha, Jashpur, CG</div><div>🏢 DGM, CG</div></div></div>
               <div class="project-card" data-cat="uav"><div><span class="project-tag tag-uav">Geomatics / DGPS</span><div class="project-id">Project #92</div><div class="project-title">Boundary Demarcation of Salgi Bauxite Block</div></div><div class="project-meta"><div>📍 Bodla, Kabirdham, CG</div><div>🏢 DGM, CG</div></div></div>
               <div class="project-card" data-cat="uav"><div><span class="project-tag tag-uav">Geomatics / DGPS</span><div class="project-id">Project #93</div><div class="project-title">CA Land Survey for Madanpur South Coal Block</div></div><div class="project-meta"><div>📍 Korba District, CG</div><div>🏢 APMDC</div></div></div>
@@ -1655,7 +1129,6 @@ footer p{margin:0 0 4px;color:var(--amber-dark);font-weight:700}
               <div class="project-card" data-cat="uav"><div><span class="project-tag tag-uav">Geomatics / DGPS</span><div class="project-id">Project #98</div><div class="project-title">Boundary Demarcation of Mohra Limestone Prospecting Block</div></div><div class="project-meta"><div>📍 Palari–Simga, CG</div><div>🏢 DGM, CG</div></div></div>
               <div class="project-card" data-cat="uav"><div><span class="project-tag tag-uav">Geomatics / DGPS</span><div class="project-id">Project #99</div><div class="project-title">Boundary Demarcation of Parsabhader Limestone Block</div></div><div class="project-meta"><div>📍 Balodabazar District, CG</div><div>🏢 DGM, CG</div></div></div>
               <div class="project-card" data-cat="uav"><div><span class="project-tag tag-uav">Geomatics / DGPS</span><div class="project-id">Project #100</div><div class="project-title">Boundary Demarcation of Rawghat Rail Line Alignment &amp; Forest Area</div></div><div class="project-meta"><div>📍 Narayanpur &amp; Kanker, CG</div><div>🏢 Forest Dept</div></div></div>
-
               <div class="project-card" data-cat="uav"><div><span class="project-tag tag-uav">Geomatics / DGPS</span><div class="project-id">Project #101</div><div class="project-title">CA Land Demarcation (29 ha) for MGR Rail Line</div></div><div class="project-meta"><div>📍 Raigarh District, CG</div><div>🏢 NTPC Ltd.</div></div></div>
               <div class="project-card" data-cat="uav"><div><span class="project-tag tag-uav">Geomatics / DGPS</span><div class="project-id">Project #102</div><div class="project-title">Approach Road Alignment Survey for Coal Transportation</div></div><div class="project-meta"><div>📍 Gharghoda, Raigarh, CG</div><div>🏢 CSPGCL</div></div></div>
               <div class="project-card" data-cat="uav"><div><span class="project-tag tag-uav">Geomatics / DGPS</span><div class="project-id">Project #103</div><div class="project-title">Boundary Demarcation of Kathiya Pachari Limestone Block</div></div><div class="project-meta"><div>📍 Tilda, Raipur, CG</div><div>🏢 DGM, CG</div></div></div>
@@ -1663,42 +1136,20 @@ footer p{margin:0 0 4px;color:var(--amber-dark);font-weight:700}
               <div class="project-card" data-cat="uav"><div><span class="project-tag tag-uav">Geomatics / DGPS</span><div class="project-id">Project #105</div><div class="project-title">Boundary Demarcation of Laldhurwa Jognipali Limestone Block</div></div><div class="project-meta"><div>📍 Raigarh District, CG</div><div>🏢 DGM, CG</div></div></div>
               <div class="project-card" data-cat="uav"><div><span class="project-tag tag-uav">Geomatics / DGPS</span><div class="project-id">Project #106</div><div class="project-title">Road Alignment Survey from Matringa Approach Road to Pendrakhi Village</div></div><div class="project-meta"><div>📍 Surguja District, CG</div><div>🏢 PWD</div></div></div>
               <div class="project-card" data-cat="uav"><div><span class="project-tag tag-uav">Geomatics / DGPS</span><div class="project-id">Project #107</div><div class="project-title">Preparation of Land Schedule and GIS Map for Pathari Bauxite Block</div></div><div class="project-meta"><div>📍 Chhattisgarh</div><div>🏢 DGM, CG</div></div></div>
-              <div class="project-card" data-cat="uav"><div><span class="project-tag tag-uav">Geomatics / DGPS</span><div class="project-id">Profile #108</div><div class="project-title">Preparation of Land Schedule and GIS Map for Ghotwani Limestone Block</div></div><div class="project-meta"><div>📍 Chhattisgarh</div><div>🏢 DGM, CG</div></div></div>
+              <div class="project-card" data-cat="uav"><div><span class="project-tag tag-uav">Geomatics / DGPS</span><div class="project-id">Project #108</div><div class="project-title">Preparation of Land Schedule and GIS Map for Ghotwani Limestone Block</div></div><div class="project-meta"><div>📍 Chhattisgarh</div><div>🏢 DGM, CG</div></div></div>
               <div class="project-card" data-cat="uav"><div><span class="project-tag tag-uav">Geomatics / DGPS</span><div class="project-id">Project #109</div><div class="project-title">Preparation of Land Schedule and GIS Map for Dankesra Limestone Block</div></div><div class="project-meta"><div>📍 Chhattisgarh</div><div>🏢 DGM, CG</div></div></div>
-
-              <div class="project-card" data-cat="env">
-                <div>
-                  <span class="project-tag tag-env">Environmental Sciences</span>
-                  <div class="project-id">Project #110</div>
-                  <div class="project-title">Environmental Compliance Audit of Consent to Operate (CTO) as per MoEF&amp;CC and CECB Guidelines for VGL Plant</div>
-                </div>
-                <div class="project-meta">
-                  <div>📍 <strong>Location:</strong> IDC, Siltra Phase-II, Raipur, CG</div>
-                  <div>🏢 <strong>Client:</strong> VGL Plant / CECB Compliance</div>
-                </div>
-              </div>
-                            <div class="project-card" data-cat="eng">
-                <div>
-                  <span class="project-tag tag-eng">Engineering Geology</span>
-                  <div class="project-id">Project #111</div>
-                  <div class="project-title">Advanced Surveying & Slope Stability Analysis of Lotlota Ash Dyke, Hasdeo Thermal Power Station, CSPGCL, Korba, Chhattisgarh, India</div>
-                </div>
-                <div class="project-meta">
-                  <div>📍 <strong>Location:</strong> Lotlota, Korba West, Chhattisgarh</div>
-                  <div>🏢 <strong>Client:</strong> CSPGCL</div>
-                </div>
-              </div>
+              <div class="project-card" data-cat="env"><div><span class="project-tag tag-env">Environmental Sciences</span><div class="project-id">Project #110</div><div class="project-title">Environmental Compliance Audit of Consent to Operate (CTO) as per MoEF&amp;CC and CECB Guidelines for VGL Plant</div></div><div class="project-meta"><div>📍 <strong>Location:</strong> IDC, Siltra Phase-II, Raipur, CG</div><div>🏢 <strong>Client:</strong> VGL Plant / CECB Compliance</div></div></div>
+              <div class="project-card" data-cat="eng"><div><span class="project-tag tag-eng">Engineering Geology</span><div class="project-id">Project #111</div><div class="project-title">Advanced Surveying & Slope Stability Analysis of Lotlota Ash Dyke, Hasdeo Thermal Power Station, CSPGCL, Korba, Chhattisgarh, India</div></div><div class="project-meta"><div>📍 <strong>Location:</strong> Lotlota, Korba West, Chhattisgarh</div><div>🏢 <strong>Client:</strong> CSPGCL</div></div></div>
             </div>
           </div>
         </section>
 
       </div>
 
-      <!-- Print-Only Signature Block (Appears only on the last page of printed PDF) -->
       <div class="print-signature-page">
         <div class="sig-container">
           <div class="sig-text">
-            <p style="margin:0 0 6px 0;">This document forms part of the verified professional portfolio of:.</p>
+            <p style="margin:0 0 6px 0;">This document forms part of the verified professional portfolio of:</p>
             <div><strong>Amit Prakash Multaniya</strong></div>
             <div>Raipur, Chhattisgarh, India</div>
             <div>Email: <a href="mailto:amultaniya@gmail.com">amultaniya@gmail.com</a> | Phone: +91 8989568770</div>
@@ -1716,9 +1167,6 @@ footer p{margin:0 0 4px;color:var(--amber-dark);font-weight:700}
       <footer>
         <p> ··· Amit Prakash Multaniya ···</p>
         <small>Geoscience · Environment · Water Resources · Geomatics / UAV</small>
-        
-        
-        
       </footer>
 
     </main>
@@ -1731,22 +1179,15 @@ footer p{margin:0 0 4px;color:var(--amber-dark);font-weight:700}
 </button>
 
 <script>
-
-// Show the current visitor's approximate city/region/country from IP geolocation.
-// This is approximate network location, not GPS or a street address.
-(async function loadVisitorLocation() {
-  const locationEl = document.getElementById('visitorLocation');
-  if (!locationEl) return;
-  try {
-    const response = await fetch('https://ipapi.co/json/', { cache: 'no-store' });
-    if (!response.ok) throw new Error(`Location service returned HTTP ${response.status}`);
-    const place = await response.json();
-    const parts = [place.city, place.region, place.country_name].filter(Boolean);
-    locationEl.textContent = parts.length ? parts.join(', ') : 'Location unavailable';
-  } catch (error) {
-    locationEl.textContent = 'Location unavailable';
-    console.warn('Visitor location could not be loaded:', error);
-  }
+(function updateScholarAsOf() {
+  const el = document.getElementById('scholarAsOf');
+  if (!el) return;
+  const now = new Date();
+  el.textContent = now.toLocaleDateString('en-US', { month: 'long', year: 'numeric' });
+  el.parentElement.setAttribute(
+    'title',
+    'Visitor local date: ' + now.toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })
+  );
 })();
 
 function toggleSection(bodyId, iconId) {
@@ -1820,9 +1261,6 @@ function scrollToTop() {
 }
 </script>
 
-
-<!-- RevolverMaps2 globe embed (site key configured) -->
-
 <script>
 // Counts projects and publications from the entries on this page
 (function updateCounts() {
@@ -1861,9 +1299,8 @@ function scrollToTop() {
     flag.src = 'https://flagcdn.com/w80/' + code.toLowerCase() + '.png';
     marks.push({ lat, lon, flag, type, code: String(code).toUpperCase() });
   }
-  addMark(21.19, 81.38, 'in', 'home');   // Bhilai
+  addMark(21.19, 81.38, 'in', 'home');
 
-  // Paste your Apps Script web app URL (ends in /exec) between the quotes
   const SHEET_URL = 'https://script.google.com/macros/s/AKfycbyQnzqWVewnMFIJprmXyoo9u2faZqJkAULpzZUHYGZxN50ecN1U4XX3zLsuQXBKtCC0/exec';
 
   (async function trackVisit() {
@@ -1876,7 +1313,7 @@ function scrollToTop() {
         document.getElementById('globeNote').textContent = 'You are visiting from ' +
           [d.city, d.country].filter(Boolean).join(', ') + ' (approximate).';
       }
-    } catch (e) { /* the visit is still counted without a location */ }
+    } catch (e) {}
 
     if (!SHEET_URL.startsWith('https://')) { counter.textContent = 'Not set up'; return; }
 
@@ -1922,9 +1359,8 @@ function scrollToTop() {
       const p = project(land[i], land[i + 1]);
       if (p.z > 0) circle(p.x, p.y, 1.2 + 1.5 * p.z, 'rgba(165,230,255,' + (0.3 + 0.6 * p.z) + ')');
     }
-    const flags = new Map();   // one flag for each country
+    const flags = new Map();
     const colour = { home: '#fb923c', you: '#4ade80' };
-    // Visitors first, then the viewer, then Raipur, so the special dots stay on top
     const level = m => m.type === 'home' ? 2 : m.type === 'you' ? 1 : 0;
     [...marks].sort((a, b) => level(a) - level(b)).forEach(m => {
       const p = project(m.lat, m.lon);
@@ -1965,7 +1401,7 @@ function scrollToTop() {
     return i === -1 ? order.length : i;
   };
   [...grid.querySelectorAll('.project-card')]
-    .sort((a, b) => rank(a) - rank(b))   // same category keeps its HTML order
+    .sort((a, b) => rank(a) - rank(b))
     .forEach((card, i) => {
       grid.appendChild(card);
       const id = card.querySelector('.project-id');
