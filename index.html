@@ -1812,5 +1812,28 @@ function scrollToTop() {
 
 <!-- RevolverMaps2 globe embed (site key configured) -->
 
+<script>
+// Counts projects and publications from the entries on this page
+(function updateCounts() {
+  const projects = document.querySelectorAll('#projectGrid .project-card');
+  const pubs = document.querySelectorAll('#publications .pub-item').length;
+
+  document.querySelectorAll('.hero-stats-card .stat-box').forEach(box => {
+    const label = box.querySelector('.stat-label').textContent.trim();
+    if (label === 'Consultancy') box.querySelector('.stat-num').textContent = projects.length;
+    if (label === 'Publications') box.querySelector('.stat-num').textContent = pubs;
+  });
+
+  const badge = id => document.getElementById(id).previousElementSibling;
+  badge('portfolioIcon').textContent = projects.length + ' | Technical Projects';
+  badge('pubIcon').textContent = pubs + ' | Publications';
+
+  document.querySelectorAll('.chip-btn').forEach(btn => {
+    const cat = btn.getAttribute('onclick').match(/'([^']+)'/)[1];
+    const n = [...projects].filter(p => cat === 'all' || p.dataset.cat === cat).length;
+    btn.textContent = btn.textContent.replace(/\(\d+\)/, '(' + n + ')');
+  });
+})();
+</script>
 </body>
 </html>
