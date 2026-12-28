@@ -617,6 +617,14 @@ footer p{margin:0 0 4px;color:var(--amber-dark);font-weight:700}
   .hero .hero-stats-card { width: 230px !important; }
 }
 </style>
+<style>
+/* Globe in the sidebar, sitting just above the print button */
+.site-sidebar .visitor-globe-panel{margin:auto 0 12px;width:100%;padding:10px 8px;flex-shrink:0}
+.site-sidebar .visitor-globe-panel h3{margin:0 0 4px}
+.site-sidebar #blueGlobe{max-width:170px !important}
+.site-sidebar .visitor-counter{margin-top:8px}
+.site-sidebar .print-btn{margin-top:0;flex-shrink:0}
+</style>
 </head>
 <body>
 
@@ -638,6 +646,14 @@ footer p{margin:0 0 4px;color:var(--amber-dark);font-weight:700}
         <a href="#portfolio">📊 Projects</a>
       </nav>
     </div>
+    <section class="visitor-globe-panel" aria-label="Global website visitor map">
+          <h3>GLOBAL VISITOR MAP</h3>
+          <canvas id="blueGlobe" width="640" height="640" role="img" aria-label="Rotating globe marking Bhilai and your approximate location" style="width:100%;max-width:320px;aspect-ratio:1;touch-action:pan-y;cursor:grab"></canvas>
+          <small class="visitor-globe-note" id="globeNote">Drag to rotate</small>
+          <div class="visitor-counter" aria-live="polite">
+          <span aria-hidden="true">👁</span> Total Site Visits: <strong id="visitCount">Loading…</strong>
+        </div>
+        </section>
     <button class="print-btn" onclick="prepareAndPrint()">🖨️ Print CV / PDF</button>
   </aside>
 
@@ -1645,7 +1661,6 @@ footer p{margin:0 0 4px;color:var(--amber-dark);font-weight:700}
                   <div>🏢 <strong>Client:</strong> CSPGCL</div>
                 </div>
               </div>
-          
             </div>
           </div>
         </section>
@@ -1674,14 +1689,8 @@ footer p{margin:0 0 4px;color:var(--amber-dark);font-weight:700}
       <footer>
         <p> ··· Amit Prakash Multaniya ···</p>
         <small>Geoscience · Environment · Water Resources · Geomatics / UAV</small>
-        <section class="visitor-globe-panel" aria-label="Global website visitor map">
-          <h3>GLOBAL VISITOR MAP</h3>
-          <canvas id="blueGlobe" width="640" height="640" role="img" aria-label="Rotating globe marking Raipur and your approximate location" style="width:100%;max-width:320px;aspect-ratio:1;touch-action:pan-y;cursor:grab"></canvas>
-          <small class="visitor-globe-note" id="globeNote">Drag to rotate</small>
-        </section>
-        <div class="visitor-counter" aria-live="polite">
-          <span aria-hidden="true">👁</span> Total Site Visits: <strong id="visitCount">Loading…</strong>
-        </div>
+        
+        
         
       </footer>
 
@@ -1811,7 +1820,7 @@ function scrollToTop() {
 })();
 </script>
 <script>
-// Blue dotted globe: marks Raipur and the current visitor (approximate, from IP)
+// Blue dotted globe: marks Bhilai and the current visitor (approximate, from IP)
 (function () {
   const cv = document.getElementById('blueGlobe');
   if (!cv) return;
@@ -1820,12 +1829,12 @@ function scrollToTop() {
   const marks = [];
   let lon0 = 78, lat0 = 18, dragX = null;
 
-  function addMark(lat, lon, code) {
+  function addMark(lat, lon, code, type) {
     const flag = new Image();
     flag.src = 'https://flagcdn.com/w80/' + code.toLowerCase() + '.png';
-    marks.push({ lat, lon, flag });
+    marks.push({ lat, lon, flag, type, code: String(code).toUpperCase() });
   }
-  addMark(21.25, 81.63, 'in');
+  addMark(21.19, 81.38, 'in', 'home');   // Bhilai
 
   // Paste your Apps Script web app URL (ends in /exec) between the quotes
   const SHEET_URL = 'https://script.google.com/macros/s/AKfycbyQnzqWVewnMFIJprmXyoo9u2faZqJkAULpzZUHYGZxN50ecN1U4XX3zLsuQXBKtCC0/exec';
@@ -1836,9 +1845,9 @@ function scrollToTop() {
     try {
       d = await (await fetch('https://ipwho.is/')).json();
       if (d.success) {
-        addMark(d.latitude, d.longitude, d.country_code);
+        addMark(d.latitude, d.longitude, d.country_code, 'you');
         document.getElementById('globeNote').textContent = 'You are visiting from ' +
-          [d.city, d.country].filter(Boolean).join(', ') + ' (approximate). Visits are logged by city.';
+          [d.city, d.country].filter(Boolean).join(', ') + ' (approximate).';
       }
     } catch (e) { /* the visit is still counted without a location */ }
 
@@ -1886,17 +1895,25 @@ function scrollToTop() {
       const p = project(land[i], land[i + 1]);
       if (p.z > 0) circle(p.x, p.y, 1.2 + 1.5 * p.z, 'rgba(165,230,255,' + (0.3 + 0.6 * p.z) + ')');
     }
-    marks.forEach(m => {
+    const flags = new Map();   // one flag for each country
+    const colour = { home: '#fb923c', you: '#4ade80' };
+    // Visitors first, then the viewer, then Raipur, so the special dots stay on top
+    const level = m => m.type === 'home' ? 2 : m.type === 'you' ? 1 : 0;
+    [...marks].sort((a, b) => level(a) - level(b)).forEach(m => {
       const p = project(m.lat, m.lon);
       if (p.z <= 0.05) return;
-      circle(p.x, p.y, 10 + 6 * ((t / 900) % 1), 'rgba(103,232,249,.3)');
-      circle(p.x, p.y, 7, '#67e8f9');
-      if (m.flag.complete && m.flag.naturalWidth) {
-        g.strokeStyle = '#fff'; g.lineWidth = 3;
-        g.beginPath(); g.moveTo(p.x, p.y); g.lineTo(p.x + 16, p.y - 22); g.stroke();
-        g.strokeRect(p.x + 14, p.y - 62, 60, 40);
-        g.drawImage(m.flag, p.x + 14, p.y - 62, 60, 40);
-      }
+      if (m.type) circle(p.x, p.y, 10 + 6 * ((t / 900) % 1), m.type === 'home' ? 'rgba(251,146,60,.35)' : 'rgba(74,222,128,.35)');
+      circle(p.x, p.y, m.type ? 7 : 5, colour[m.type] || '#f472b6');
+    });
+    marks.forEach(m => {
+      const p = project(m.lat, m.lon);
+      if (m.type !== 'home' && p.z > 0.05 && !flags.has(m.code) && m.flag.complete && m.flag.naturalWidth) flags.set(m.code, { p, img: m.flag });
+    });
+    flags.forEach(({ p, img }) => {
+      g.strokeStyle = '#fff'; g.lineWidth = 3;
+      g.beginPath(); g.moveTo(p.x, p.y); g.lineTo(p.x + 16, p.y - 22); g.stroke();
+      g.strokeRect(p.x + 14, p.y - 62, 60, 40);
+      g.drawImage(img, p.x + 14, p.y - 62, 60, 40);
     });
   }
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
