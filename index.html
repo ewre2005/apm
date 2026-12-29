@@ -1428,12 +1428,31 @@ function scrollToTop() {
 
   const max = Math.max(1, ...data.map(d => d.n));
 
+  // Compact radial bars with the total in the centre and a list beside them
+  const soft = ['#5b9bd5', '#f0a35e', '#a78bda', '#6cc08b', '#e57b8f', '#4fb6ac'];
+  const pct = n => (total ? n / total * 100 : 0).toFixed(1) + '%';
+  const rings = data.map((d, i) => {
+    const r = 92 - i * 11, c = 2 * Math.PI * r;
+    const ring = (colour, len, extra) => len > 0 ? '<circle cx="100" cy="100" r="' + r + '" stroke="' + colour +
+      '" stroke-dasharray="' + len + ' ' + c + '"' + extra + '/>' : '';
+    return '<g><title>' + d.name + ': ' + d.n + ' (' + pct(d.n) + ')</title>' +
+      ring('#eef2f7', c, '') + ring(soft[i], c * 0.75 * d.n / max, ' stroke-linecap="round"') + '</g>';
+  }).join('');
+  const legend = data.map((d, i) =>
+    '<li style="display:flex;align-items:center;gap:8px;padding:4px 0">' +
+    '<i style="width:10px;height:10px;border-radius:50%;background:' + soft[i] + '"></i>' +
+    '<span style="flex:1">' + d.name + '</span><b>' + d.n + '</b>' +
+    '<span style="width:48px;text-align:right">' + pct(d.n) + '</span></li>').join('');
+
   box.innerHTML =
-    '<div style="width:100%"><h3>Projects by category (total ' + total + ')</h3>' +
-    '<div class="cite-chart" style="justify-content:space-around">' + data.map(d =>
-      '<div class="cite-col" style="flex:1;text-align:center" title="' + d.name + ': ' + d.n + '"><span>' + d.n + '</span>' +
-      '<i style="height:' + Math.max(2, Math.round(d.n / max * 160)) + 'px;width:32px;background:' + d.colour + '"></i>' +
-      '<small>' + d.name + '</small></div>').join('') + '</div></div>';
+    '<div style="width:100%"><h3>Projects by category</h3>' +
+    '<div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:28px;' +
+    '-webkit-print-color-adjust:exact;print-color-adjust:exact">' +
+    '<svg viewBox="0 0 200 200" role="img" aria-label="Radial bar chart of ' + total + ' projects" style="width:180px;height:180px">' +
+    '<g transform="rotate(-90 100 100)" fill="none" stroke-width="7">' + rings + '</g>' +
+    '<text x="100" y="103" text-anchor="middle" font-size="22" font-weight="700" fill="currentColor">' + total + '</text>' +
+    '<text x="100" y="116" text-anchor="middle" font-size="10" fill="currentColor">projects</text></svg>' +
+    '<ul style="list-style:none;margin:0;padding:0;width:280px;max-width:100%;font-size:13px">' + legend + '</ul></div></div>';
 })();
 </script>
 </body>
