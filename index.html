@@ -876,7 +876,11 @@ footer p{margin:0 0 4px;color:var(--amber-dark);font-weight:700}
                   <tr><td>h-index</td><td>5</td><td>5</td></tr>
                   <tr><td>i10-index</td><td>2</td><td>2</td></tr>
                 </table>
-                <p>As of <span id="scholarAsOf">December 2026</span> · auto update · <a href="https://scholar.google.com/citations?user=ewo96doAAAAJ" target="_blank" rel="noopener">View on Google Scholar</a></p>
+                <p>As of <span id="scholarAsOf"></span> · <a href="https://scholar.google.com/citations?user=ewo96doAAAAJ" target="_blank" rel="noopener">View on Google Scholar</a></p>
+<script>
+  document.getElementById("scholarAsOf").textContent =
+    new Date().toLocaleDateString("en-US", { month: "long", year: "numeric" });
+</script>
               </div>
               <div class="cite-chart"><div class="cite-col" title="2022: 3 citations"><span>3</span><i style="height:15px"></i><small>2022</small></div><div class="cite-col" title="2023: 0 citations"><span>0</span><i style="height:0px"></i><small>2023</small></div><div class="cite-col" title="2024: 12 citations"><span>12</span><i style="height:60px"></i><small>2024</small></div><div class="cite-col" title="2025: 19 citations"><span>19</span><i style="height:95px"></i><small>2025</small></div><div class="cite-col" title="2026: 15 citations"><span>15</span><i style="height:75px"></i><small>2026</small></div></div>
             </div>
