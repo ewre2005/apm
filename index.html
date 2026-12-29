@@ -629,6 +629,39 @@ footer p{margin:0 0 4px;color:var(--amber-dark);font-weight:700}
 .cite-col{display:flex;flex-direction:column;align-items:center;font-size:11px;color:var(--muted)}
 .cite-col i{width:18px;background:#777;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 </style>
+<style>
+/* Header design (screen only, printing is unchanged) */
+@media screen{
+  .hero{background:linear-gradient(120deg,var(--card-bg) 0%,var(--navy) 60%,var(--navy-light) 100%);border:1px solid var(--blue);border-radius:20px;padding:28px;box-shadow:0 14px 34px -18px rgba(82,79,70,.25)}
+  .hero::before{content:"";position:absolute;left:0;top:0;right:0;height:5px;background:var(--blue-accent)}
+  .hero .eyebrow{background:var(--navy-light);border-color:var(--blue);color:var(--amber-dark)}
+  .hero h1{font-size:clamp(26px,3.4vw,36px);color:var(--blue-accent)}
+  .hero .role{display:inline-block;border-bottom:3px solid var(--blue-accent);padding-bottom:2px;margin-bottom:10px}
+  .hero .affiliation{text-align:left;line-height:1.6}
+  .hero .contact-chip{border-radius:999px;padding:7px 14px;border-color:var(--blue);transition:border-color .2s,box-shadow .2s}
+  .hero .contact-chip:hover{border-color:#0369a1;box-shadow:0 6px 14px -8px rgba(3,105,161,.5)}
+  .hero-stats-card{background:transparent;border:0;padding:0;box-shadow:none}
+  .hero .stat-box{background:var(--card-bg);border:1px solid var(--blue);border-top:4px solid var(--blue-accent);border-radius:14px;padding:18px 10px;box-shadow:0 8px 20px -14px rgba(15,23,42,.35)}
+  .hero .stat-num{color:var(--amber-dark);font-size:30px}
+}
+@media screen and (max-width:600px){.hero{padding:20px 16px}}
+</style>
+<style>
+/* Header design for printing */
+@media print{
+  section.hero,section.hero *{-webkit-print-color-adjust:exact !important;print-color-adjust:exact !important}
+  section.hero{background:linear-gradient(120deg,var(--card-bg) 0%,var(--navy) 60%,var(--navy-light) 100%) !important;border:1px solid var(--blue) !important;border-radius:14px !important;padding:16px 14px 14px !important;position:relative;overflow:hidden}
+  section.hero::before{content:"";position:absolute;left:0;top:0;right:0;height:4px;background:var(--blue-accent)}
+  section.hero .eyebrow{background:var(--navy-light) !important;border-color:var(--blue) !important;color:var(--amber-dark) !important}
+  section.hero h1{color:var(--blue-accent) !important}
+  section.hero .role{display:inline-block;border-bottom:2px solid var(--blue-accent);padding-bottom:1px;margin-bottom:6px}
+  section.hero .affiliation{text-align:left !important}
+  section.hero .contact-chip{border-radius:999px !important;border-color:var(--blue) !important}
+  section.hero .hero-stats-card{background:transparent !important;border:0 !important;padding:0 !important}
+  section.hero .stat-box{background:var(--card-bg) !important;border:1px solid var(--blue) !important;border-top:3px solid var(--blue-accent) !important;border-radius:10px !important}
+  section.hero .stat-num{color:var(--amber-dark) !important}
+}
+</style>
 </head>
 <body>
 
