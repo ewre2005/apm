@@ -662,6 +662,37 @@ footer p{margin:0 0 4px;color:var(--amber-dark);font-weight:700}
   section.hero .stat-num{color:var(--amber-dark) !important}
 }
 </style>
+<style>
+/* Projects look like the publications list, on screen and in print, coloured by category */
+  #projectGrid [data-cat="hydro"]{--bg:#e0f2fe;--fg:#0369a1}
+  #projectGrid [data-cat="eng"]{--bg:#fef3c7;--fg:#92400e}
+  #projectGrid [data-cat="geo"]{--bg:#f3e8ff;--fg:#6b21a8}
+  #projectGrid [data-cat="gis"]{--bg:#dcfce7;--fg:#166534}
+  #projectGrid [data-cat="uav"]{--bg:#ffe4e6;--fg:#9f1239}
+  #projectGrid [data-cat="env"]{--bg:#ccfbf1;--fg:#115e59}
+  #projectGrid,#projectGrid *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  #projectGrid{display:grid !important;grid-template-columns:repeat(2,minmax(0,1fr)) !important;gap:10px !important}
+  #projectGrid .print-cat-head{grid-column:1/-1;display:block;font-size:11.5pt;color:var(--fg);background:var(--bg);border-left:5px solid var(--fg);border-radius:6px;margin:6px 0 0;padding:6px 10px;break-after:avoid}
+  #projectGrid .project-card{position:relative;background:#fff !important;border:1px solid var(--border) !important;border-radius:10px !important;box-shadow:none !important;padding:12px 12px 12px 62px !important;margin:0 !important;break-inside:avoid}
+  #projectGrid .project-tag{display:none !important}
+  #projectGrid .project-id{position:absolute;left:10px;top:12px;width:40px;margin:0;padding:5px 0;text-align:center;font-size:0;background:#f5f5ed;border:1px solid #e2e2cc;border-radius:6px}
+  #projectGrid .project-id::before{content:attr(data-no);font-size:13px;font-weight:800;color:var(--amber-dark)}
+  #projectGrid .project-title{margin-bottom:4px !important}
+  #projectGrid .project-meta{display:flex !important;flex-direction:row !important;flex-wrap:wrap;column-gap:24px;row-gap:2px;align-items:baseline}
+  #projectGrid .project-meta div{text-align:left !important;margin:0 !important}
+  @media screen and (max-width:700px){#projectGrid{grid-template-columns:1fr !important}}
+</style>
+<style>
+/* Print only: equal-height rows of two project boxes, never split across pages */
+@media print{
+  #projectGrid{display:block !important}
+  #projectGrid .print-row{display:flex;align-items:stretch;gap:8px;margin:0 0 8px;break-inside:avoid;page-break-inside:avoid}
+  #projectGrid .print-row .project-card{flex:0 0 calc(50% - 4px);box-sizing:border-box}
+  #projectGrid .print-row .project-card{justify-content:flex-start !important}
+  #projectGrid .print-row .project-meta{margin-top:0 !important}
+  #projectGrid .print-cat-head{margin:8px 0 !important;break-inside:avoid;break-after:avoid;page-break-after:avoid}
+}
+</style>
 </head>
 <body>
 
@@ -706,7 +737,7 @@ footer p{margin:0 0 4px;color:var(--amber-dark);font-weight:700}
           <span class="eyebrow">Geoscience · Geomatics/UAV &amp; Geospatial </span>
           <h1>Amit Prakash Multaniya</h1>
           <p class="role">Scientific Officer</p>
-          <p class="affiliation">Environmental &amp; Water Resources Engineering<br>University Teaching Department<br> Chhattisgarh Swami Vivekanand Technical University (CSVTU) <br>Bhilai, Chhattisgarh, India</p>
+          <p class="affiliation">Environmental &amp; Water Resources Engineering<br>University Teaching Department, CSVTU Bhilai, <br>Chhattisgarh, India</p>
           <div class="contact-row">
             <div class="contact-chip">📞 <a href="tel:+918989568770">+91 8989568770</a></div>
             <div class="contact-chip">✉️ <a href="mailto:amultaniya@gmail.com">amultaniya@gmail.com</a></div>
@@ -1072,7 +1103,7 @@ footer p{margin:0 0 4px;color:var(--amber-dark);font-weight:700}
               <div class="project-card" data-cat="hydro"><div><span class="project-tag tag-hydro">Hydrogeology</span><div class="project-id">Project #4</div><div class="project-title">Identification of Potential Zones for Ground Water Development in Severe Drought Affected Villages of Rajnandgaon District (1:10,000 Scale)</div></div><div class="project-meta"><div>📍 <strong>Location:</strong> Rajnandgaon District, Chhattisgarh</div><div>🏢 <strong>Client:</strong> PHED, Govt of Chhattisgarh</div></div></div>
               <div class="project-card" data-cat="hydro"><div><span class="project-tag tag-hydro">Hydrogeology</span><div class="project-id">Project #5</div><div class="project-title">Identification of Potential Zones for Ground Water Development in Severe Drought Affected Villages of Bemetara District (1:10,000 Scale)</div></div><div class="project-meta"><div>📍 <strong>Location:</strong> Bemetara District, Chhattisgarh</div><div>🏢 <strong>Client:</strong> PHED, Govt of Chhattisgarh</div></div></div>
               <div class="project-card" data-cat="hydro"><div><span class="project-tag tag-hydro">Hydrogeology</span><div class="project-id">Project #6</div><div class="project-title">Identification of Potential Zones for Ground Water Development in Severe Drought Affected Villages of Mungeli District (1:10,000 Scale)</div></div><div class="project-meta"><div>📍 <strong>Location:</strong> Mungeli District, Chhattisgarh</div><div>🏢 <strong>Client:</strong> PHED, Govt of Chhattisgarh</div></div></div>
-              <div class="project-card" data-cat="hydro"><div><span class="project-tag tag-hydro">Hydrogeology</span><div class="project-id">Project #7</div><div class="project-title">Surface Drainage Plan including Surface Water Conservation Plan for Area of Influence Affected by Mining Operations of Manikpur Open Cast Coal Mine</div></div><div class="project-meta"><div>📍 <strong>Location:</strong> Korba Area, Chhattisgarh</div><div>🏢 <strong>Client:</strong> SECL, Government of India</div></div></div>
+              <div class="project-card" data-cat="env"><div><span class="project-tag tag-env">Environmental Sciences</span><div class="project-id">Project #7</div><div class="project-title">Surface Drainage Plan including Surface Water Conservation Plan for Area of Influence Affected by Mining Operations of Manikpur Open Cast Coal Mine</div></div><div class="project-meta"><div>📍 <strong>Location:</strong> Korba Area, Chhattisgarh</div><div>🏢 <strong>Client:</strong> SECL, Government of India</div></div></div>
               <div class="project-card" data-cat="hydro"><div><span class="project-tag tag-hydro">Hydrogeology</span><div class="project-id">Project #8</div><div class="project-title">Hydrographic Survey and Data Processing for Sedimentation Analysis and Modelling of Existing Catchment Capacity of Panchet Reservoir</div></div><div class="project-meta"><div>📍 <strong>Location:</strong> Jharkhand</div><div>🏢 <strong>Client:</strong> Panchet Reservoir Project</div></div></div>
               <div class="project-card" data-cat="eng"><div><span class="project-tag tag-eng">Engineering Geology</span><div class="project-id">Project #9</div><div class="project-title">Inspection of Lotlota Ash Dyke for Strengthening/Buttressing at Hasdeo Thermal Power Station (HTPS)</div></div><div class="project-meta"><div>📍 <strong>Location:</strong> Korba West, Chhattisgarh</div><div>🏢 <strong>Client:</strong> CSPGCL</div></div></div>
               <div class="project-card" data-cat="eng"><div><span class="project-tag tag-eng">Engineering Geology</span><div class="project-id">Project #10</div><div class="project-title">Advanced Surveying and Slope Stability Analysis of Podimar Ash Dyke at Hasdeo Thermal Power Station</div></div><div class="project-meta"><div>📍 <strong>Location:</strong> Korba, Chhattisgarh</div><div>🏢 <strong>Client:</strong> CSPGCL</div></div></div>
@@ -1278,6 +1309,11 @@ function filterProjects() {
       card.style.display = 'none';
     }
   });
+
+  document.querySelectorAll('#projectGrid .print-cat-head').forEach(head => {
+    const any = [...document.querySelectorAll('#projectGrid .project-card[data-cat="' + head.dataset.cat + '"]')].some(c => c.style.display !== 'none');
+    head.style.display = any ? '' : 'none';
+  });
 }
 
 const backToTopBtn = document.getElementById("backToTopBtn");
@@ -1442,8 +1478,24 @@ function scrollToTop() {
     .forEach((card, i) => {
       grid.appendChild(card);
       const id = card.querySelector('.project-id');
-      if (id) id.textContent = 'Project #' + (i + 1);
+      if (id) {
+        id.textContent = 'Project #' + (i + 1);
+        id.dataset.no = i + 1;
+      }
     });
+
+  // One heading per category, shown only in print
+  const names = { hydro: 'Hydrogeology', eng: 'Engineering Geology', geo: 'Geophysics', gis: 'Geospatial Tech', uav: 'Geomatics / UAV / DGPS', env: 'Environmental' };
+  let last = null;
+  grid.querySelectorAll('.project-card').forEach(card => {
+    if (card.dataset.cat === last) return;
+    last = card.dataset.cat;
+    const head = document.createElement('h4');
+    head.className = 'print-cat-head';
+    head.textContent = names[last] || last;
+    head.dataset.cat = last;
+    grid.insertBefore(head, card);
+  });
 })();
 </script>
 <script>
@@ -1521,6 +1573,27 @@ function scrollToTop() {
           (n ? 'var(--blue-accent)' : 'var(--border)') + '"></i>').join('') + '</div>');
     }
   });
+})();
+</script>
+<script>
+// Pair the project boxes into rows while printing, then undo it
+(function printRows() {
+  const grid = document.getElementById('projectGrid');
+  const unwrap = () => grid.querySelectorAll('.print-row').forEach(row => row.replaceWith(...row.children));
+  window.addEventListener('beforeprint', () => {
+    unwrap();
+    let row = null;
+    [...grid.children].forEach(el => {
+      if (!el.classList.contains('project-card')) { row = null; return; }
+      if (!row || row.children.length === 2) {
+        row = document.createElement('div');
+        row.className = 'print-row';
+        grid.insertBefore(row, el);
+      }
+      row.appendChild(el);
+    });
+  });
+  window.addEventListener('afterprint', unwrap);
 })();
 </script>
 </body>
